@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apprenons Ensemble — Wolof & Français</title>
+<style>
+:root{
+  --gold:#C49A3C;--gold2:#FAF6EE;--gold3:#8B6914;--gold4:#F5E6C0;
+  --green:#1D9E75;--gl:#E1F5EE;--gd:#0F6E56;
+  --red:#E24B4A;--rl:#FCEBEB;--rd:#A32D2D;
+  --blue:#185FA5;--bl:#E6F1FB;
+  --bg:#fff;--bg2:#F8F6F1;--bg3:#F2EDE4;
+  --tx:#1a1a1a;--tx2:#666;--tx3:#aaa;
+  --br:#e5dfd4;--r:10px;--rl2:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg3);color:var(--tx);min-height:100vh}
+.wrap{max-width:820px;margin:0 auto;background:var(--bg);min-height:100vh;box-shadow:0 0 50px rgba(0,0,0,.12)}
+
+/* HEADER */
+.hdr{background:var(--gold);padding:1.2rem 1.5rem;display:flex;align-items:center;gap:14px}
+.hic{width:44px;height:44px;background:rgba(255,255,255,.22);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.htx h1{font-size:21px;font-weight:800;color:#fff;letter-spacing:-.3px}
+.htx p{font-size:12px;color:rgba(255,255,255,.85);margin-top:2px}
+
+/* NAV */
+.nav{display:flex;background:var(--bg);border-bottom:2px solid var(--br);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nb{flex:1;padding:11px 6px;font-size:12px;font-weight:600;background:none;border:none;cursor:pointer;color:var(--tx2);border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap;min-width:70px}
+.nb.active{color:var(--gold);border-bottom-color:var(--gold)}
+
+/* PAGES */
+.pg{display:none;padding:1.4rem 1.3rem 3rem}
+.pg.on{display:block}
+
+/* FILTER TABS */
+.ftabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.1rem}
+.ft{padding:5px 13px;border-radius:20px;border:1.5px solid var(--br);font-size:12px;font-weight:600;cursor:pointer;background:var(--bg);color:var(--tx2);transition:all .2s}
+.ft.active{background:var(--gold);color:#fff;border-color:var(--gold)}
+.sl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--tx3);margin-bottom:9px}
+
+/* SEARCH */
+.srch{width:100%;padding:9px 13px;border:1.5px solid var(--br);border-radius:var(--r);font-size:13px;background:var(--bg);color:var(--tx);margin-bottom:1.1rem;outline:none;transition:border-color .2s}
+.srch:focus{border-color:var(--gold)}
+
+/* LESSON GRID */
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:9px;margin-bottom:1.4rem}
+.lcard{background:var(--bg);border:1.5px solid var(--br);border-radius:var(--rl2);padding:.9rem;cursor:pointer;transition:all .2s;position:relative}
+.lcard:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 5px 18px rgba(196,154,60,.16)}
+.lcard.done{border-color:var(--green);background:var(--gl)}
+.lic{font-size:22px;margin-bottom:7px;display:block}
+.ltit{font-size:13px;font-weight:700;color:var(--tx);margin-bottom:2px}
+.lsub{font-size:11px;color:var(--tx2);line-height:1.4}
+.cnt-badge{position:absolute;top:8px;right:8px;background:var(--bg2);color:var(--tx3);font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;border:1px solid var(--br)}
+.dbadge{display:inline-block;margin-top:5px;background:var(--green);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px}
+.qbadge{display:inline-block;margin-top:5px;background:var(--gold);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;margin-left:4px}
+
+/* LESSON VIEW */
+.bbtn{display:inline-flex;align-items:center;gap:5px;background:var(--gold2);border:1.5px solid var(--gold);border-radius:8px;cursor:pointer;color:var(--gold3);font-size:12px;font-weight:700;margin-bottom:1.1rem;padding:6px 13px;transition:background .2s}
+.bbtn:hover{background:var(--gold4)}
+.lh h2{font-size:18px;font-weight:800;margin-bottom:3px}
+.lh p{font-size:12px;color:var(--tx2);margin-bottom:1.1rem}
+.vcnt{font-size:12px;color:var(--tx3);margin-bottom:.8rem;font-style:italic}
+
+/* SEARCH IN LESSON */
+.vtbl{width:100%;border-collapse:collapse;margin-bottom:1.2rem}
+.vtbl th{background:var(--bg2);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--tx2);padding:8px 11px;text-align:left;border-bottom:2px solid var(--br);position:sticky;top:0}
+.vtbl td{padding:9px 11px;font-size:12px;border-bottom:1px solid var(--br);vertical-align:top}
+.vtbl tr:last-child td{border-bottom:none}
+.vtbl tr:hover td{background:var(--gold2)}
+.ww{font-weight:700;color:var(--gold3)}
+.ex{font-size:11px;color:var(--tx2);margin-top:3px;font-style:italic;line-height:1.4}
+.sqbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;background:var(--gold);color:#fff;border:none;border-radius:var(--r);font-size:14px;font-weight:800;cursor:pointer;margin-top:.5rem;transition:background .2s;letter-spacing:.3px}
+.sqbtn:hover{background:var(--gold3)}
+
+/* ALPHABET */
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:7px;margin-bottom:1rem}
+.acard{border:1.5px solid var(--br);border-radius:var(--r);padding:.7rem .8rem;background:var(--bg);transition:border-color .2s}
+.acard:hover{border-color:var(--gold)}
+.altr{font-size:30px;font-weight:900;color:var(--gold);margin-bottom:2px;line-height:1}
+.alsd{font-size:10px;color:var(--tx2);margin-bottom:2px}
+.alex{font-size:11px;font-weight:600;color:var(--tx)}
+.anote{font-size:12px;color:var(--tx2);background:var(--bg2);border-radius:var(--r);padding:10px 13px;margin-top:.8rem;line-height:1.6;border-left:3px solid var(--gold)}
+
+/* NUMBERS PAGE */
+.numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-bottom:1.2rem}
+.numcard{border:1.5px solid var(--br);border-radius:var(--r);padding:.8rem 1rem;background:var(--bg);display:flex;gap:12px;align-items:center}
+.numcard:hover{border-color:var(--gold);background:var(--gold2)}
+.num-val{font-size:22px;font-weight:900;color:var(--gold);min-width:60px;text-align:right}
+.num-info .wo{font-size:13px;font-weight:700;color:var(--tx)}
+.num-info .fr{font-size:11px;color:var(--tx2);margin-top:1px}
+.num-section{margin-bottom:1.5rem}
+.num-section h3{font-size:13px;font-weight:700;color:var(--tx2);margin-bottom:.7rem;padding:6px 10px;background:var(--bg2);border-radius:6px;border-left:3px solid var(--gold)}
+
+/* QUIZ */
+.qprow{display:flex;align-items:center;gap:10px;margin-bottom:1.2rem}
+.pbbg{flex:1;height:6px;background:var(--br);border-radius:3px;overflow:hidden}
+.pbfill{height:6px;background:var(--gold);border-radius:3px;transition:width .5s}
+.plbl{font-size:12px;font-weight:700;color:var(--tx2);min-width:36px;text-align:right}
+.qcard{background:var(--bg);border:1.5px solid var(--br);border-radius:var(--rl2);padding:1.3rem;margin-bottom:.8rem}
+.qtbdg{display:inline-block;background:var(--bg2);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--tx2);padding:3px 10px;border-radius:20px;margin-bottom:9px}
+.qtxt{font-size:17px;font-weight:800;margin-bottom:1.2rem;color:var(--tx);line-height:1.4}
+.ogrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.obtn{padding:11px 12px;border:1.5px solid var(--br);border-radius:var(--r);font-size:12px;font-weight:600;cursor:pointer;background:var(--bg);color:var(--tx);transition:all .15s;text-align:left;word-break:break-word;line-height:1.4}
+.obtn:hover:not(:disabled){border-color:var(--gold);background:var(--gold2)}
+.obtn.correct{background:var(--gl);border-color:var(--green);color:var(--gd);font-weight:700}
+.obtn.wrong{background:var(--rl);border-color:var(--red);color:var(--rd)}
+.obtn:disabled{cursor:default}
+.fbbox{margin-top:.8rem;padding:10px 13px;border-radius:var(--r);font-size:13px;font-weight:500;display:none;line-height:1.5}
+.fbbox.correct{background:var(--gl);color:var(--gd);border-left:4px solid var(--green);display:block}
+.fbbox.wrong{background:var(--rl);color:var(--rd);border-left:4px solid var(--red);display:block}
+.nxtbtn{width:100%;padding:11px;border:none;border-radius:var(--r);background:var(--gold);color:#fff;font-size:13px;font-weight:800;cursor:pointer;margin-top:9px;display:none;letter-spacing:.3px;transition:background .2s}
+.nxtbtn:hover{background:var(--gold3)}
+.nxtbtn.on{display:block}
+
+/* SCORE */
+.sview-inner{text-align:center;padding:2.5rem 1rem}
+.scirc{width:100px;height:100px;border-radius:50%;background:var(--gold2);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 1.2rem;border:3px solid var(--gold)}
+.scnum{font-size:30px;font-weight:900;color:var(--gold3)}
+.scden{font-size:13px;color:var(--gold);font-weight:700}
+.sctit{font-size:20px;font-weight:800;margin-bottom:5px}
+.scmsg{font-size:13px;color:var(--tx2);margin-bottom:1.4rem}
+.rbtn{padding:10px 20px;border:2px solid var(--gold);border-radius:var(--r);background:none;color:var(--gold);font-size:13px;font-weight:700;cursor:pointer;margin-right:8px;transition:all .2s}
+.rbtn:hover{background:var(--gold2)}
+.hbtn2{padding:10px 20px;border:none;border-radius:var(--r);background:var(--gold);color:#fff;font-size:13px;font-weight:700;cursor:pointer;transition:background .2s}
+.hbtn2:hover{background:var(--gold3)}
+
+/* PROGRESS */
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:1.4rem}
+.scard{background:var(--bg2);border-radius:var(--r);padding:.9rem;text-align:center}
+.sval{font-size:28px;font-weight:900;color:var(--gold)}
+.slbl{font-size:10px;color:var(--tx2);margin-top:3px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bi{border:1.5px solid var(--br);border-radius:var(--rl2);padding:.8rem .6rem;text-align:center;transition:border-color .2s}
+.bi.earned{border-color:var(--gold);background:var(--gold2)}
+.bem{font-size:26px;margin-bottom:4px;display:block}
+.bn{font-size:11px;font-weight:700;color:var(--tx)}
+.bd{font-size:10px;color:var(--tx2);margin-top:2px;line-height:1.3}
+.lo{opacity:.2;filter:grayscale(1)}
+.prog-lessons{margin-top:1.5rem}
+.prog-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--br)}
+.prog-row:last-child{border-bottom:none}
+.prog-ic{font-size:16px;width:26px;text-align:center}
+.prog-name{flex:1;font-size:13px;color:var(--tx)}
+.prog-score{font-size:12px;font-weight:700;color:var(--gold)}
+.prog-none{font-size:12px;color:var(--tx3)}
+.prog-overall{background:var(--bg2);border:1.5px solid var(--br);border-radius:var(--rl2);padding:1rem;margin-bottom:1.2rem}
+.prog-overall-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:.6rem}
+.prog-overall-top strong{font-size:14px;color:var(--tx)}
+.prog-overall-top span{font-size:12px;font-weight:700;color:var(--gold3)}
+.prog-meta{margin-top:.65rem;font-size:12px;color:var(--tx2);line-height:1.5}
+
+/* COLLAGE DES MOTS */
+.cm-card{background:var(--bg);border:1.5px solid var(--br);border-radius:var(--rl2);padding:1.1rem}
+.cm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:1rem}
+.cm-step{font-size:12px;font-weight:700;color:var(--tx2)}
+.cm-hint{background:var(--gold2);border-left:4px solid var(--gold);border-radius:var(--r);padding:10px 12px;font-size:13px;line-height:1.5;margin-bottom:1rem}
+.cm-build{min-height:58px;border:2px dashed var(--br);border-radius:var(--r);padding:10px;background:var(--bg2);display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:1rem}
+.cm-empty{font-size:12px;color:var(--tx3)}
+.cm-piece-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1rem}
+.cm-piece{padding:10px 14px;border:1.5px solid var(--br);border-radius:999px;background:var(--bg);font-size:13px;font-weight:700;color:var(--tx);cursor:pointer;transition:all .15s}
+.cm-piece:hover:not(:disabled){border-color:var(--gold);background:var(--gold2)}
+.cm-piece.used{background:var(--bg2);color:var(--tx3);border-style:dashed}
+.cm-piece.good{background:var(--gl);border-color:var(--green);color:var(--gd)}
+.cm-piece.bad{background:var(--rl);border-color:var(--red);color:var(--rd)}
+.cm-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cm-btn{flex:1;min-width:140px;padding:11px 12px;border:none;border-radius:var(--r);font-size:13px;font-weight:800;cursor:pointer;transition:all .2s}
+.cm-btn.primary{background:var(--gold);color:#fff}
+.cm-btn.primary:hover{background:var(--gold3)}
+.cm-btn.soft{background:var(--bg2);color:var(--tx)}
+.cm-btn.soft:hover{background:var(--gold2)}
+.cm-fb{margin-top:1rem;padding:11px 13px;border-radius:var(--r);font-size:13px;line-height:1.5;display:none}
+.cm-fb.show{display:block}
+.cm-fb.ok{background:var(--gl);color:var(--gd);border-left:4px solid var(--green)}
+.cm-fb.no{background:var(--rl);color:var(--rd);border-left:4px solid var(--red)}
+.cm-score{margin-top:1rem;font-size:12px;color:var(--tx2)}
+
+@media(max-width:520px){
+  .lgrid{grid-template-columns:repeat(2,1fr)}
+  .ogrid{grid-template-columns:1fr}
+  .bgrid{grid-template-columns:repeat(2,1fr)}
+  .numgrid{grid-template-columns:repeat(2,1fr)}
+  .agrid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+  .cm-head{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hdr">
+  <div class="hic">🌍</div>
+  <div class="htx">
+    <h1>Apprenons Ensemble</h1>
+    <p>Wolof ak Français · Alphabet complet · Chiffres · Politique · Quiz interactifs</p>
+  </div>
+</div>
+
+<div class="nav" id="mainnav">
+  <button class="nb active" onclick="showPage('home')">📚 Leçons</button>
+  <button class="nb" onclick="showPage('alphabet')">🔤 Alphabet</button>
+  <button class="nb" onclick="showPage('nombres')">🔢 Nombres</button>
+  <button class="nb" onclick="showPage('collage')">🧩 Collage</button>
+  <button class="nb" onclick="showPage('quiz-home')">✏️ Quiz</button>
+  <button class="nb" onclick="showPage('progress')">🏆 Progrès</button>
+</div>
+
+<!-- HOME -->
+<div id="page-home" class="pg on">
+  <div class="ftabs">
+    <button class="ft active" onclick="filterL('all',this)">Tout</button>
+    <button class="ft" onclick="filterL('wo',this)">🦁 Wolof</button>
+    <button class="ft" onclick="filterL('fr',this)">🥖 Français</button>
+    <button class="ft" onclick="filterL('pol',this)">🏛️ Politique</button>
+    <button class="ft" onclick="filterL('quotidien',this)">☀️ Quotidien</button>
+  </div>
+  <input class="srch" type="text" placeholder="Rechercher une leçon..." oninput="searchLessons(this.value)" id="home-srch">
+  <p class="sl" id="lesson-count">Thèmes disponibles</p>
+  <div class="lgrid" id="lgrid"></div>
+</div>
+
+<!-- ALPHABET -->
+<div id="page-alphabet" class="pg">
+  <div class="ftabs" id="alpha-tabs">
+    <button class="ft active" onclick="showAlpha('wo',this)">Alphabet Wolof (ALF)</button>
+    <button class="ft" onclick="showAlpha('fr',this)">Alphabet Français</button>
+  </div>
+  <p class="sl" id="atitle">Alphabet Wolof officiel (ALF) — 27 graphèmes</p>
+  <div class="agrid" id="agrid"></div>
+  <div class="anote" id="alphanote"></div>
+</div>
+
+<!-- NOMBRES -->
+<div id="page-nombres" class="pg">
+  <div class="ftabs" id="num-tabs">
+    <button class="ft active" onclick="showNums('all',this)">Tout</button>
+    <button class="ft" onclick="showNums('base',this)">Nombres de base</button>
+    <button class="ft" onclick="showNums('grands',this)">Grands nombres</button>
+    <button class="ft" onclick="showNums('ordre',this)">Ordinaux</button>
+    <button class="ft" onclick="showNums('math',this)">Opérations</button>
+  </div>
+  <div id="numcontent"></div>
+</div>
+
+<!-- COLLAGE DES MOTS -->
+<div id="page-collage" class="pg">
+  <p class="sl">Collage des mots en français</p>
+  <div class="cm-card">
+    <div class="cm-head">
+      <div>
+        <h2 id="cmtit" style="font-size:18px;font-weight:800;margin-bottom:4px">Recompose le mot</h2>
+        <p style="font-size:12px;color:var(--tx2)">Clique sur les morceaux dans le bon ordre.</p>
+      </div>
+      <div class="cm-step" id="cmstep">1/8</div>
+    </div>
+    <div class="cm-hint" id="cmhint"></div>
+    <div class="cm-build" id="cmbuild">
+      <span class="cm-empty">Les morceaux choisis apparaîtront ici.</span>
+    </div>
+    <div class="cm-piece-row" id="cmpieces"></div>
+    <div class="cm-actions">
+      <button class="cm-btn soft" onclick="resetCollage()">Effacer</button>
+      <button class="cm-btn primary" onclick="checkCollage()">Vérifier</button>
+      <button class="cm-btn soft" id="cmnext" onclick="nextCollage()" style="display:none">Mot suivant</button>
+    </div>
+    <div class="cm-fb" id="cmfb"></div>
+    <div class="cm-score" id="cmscore"></div>
+  </div>
+</div>
+
+<!-- LESSON -->
+<div id="page-lesson" class="pg">
+  <button class="bbtn" onclick="showPage('home')">← Retour</button>
+  <div class="lh">
+    <h2 id="lvtit"></h2>
+    <p id="lvsub"></p>
+  </div>
+  <input class="srch" type="text" placeholder="Rechercher dans cette leçon..." oninput="filterVocab(this.value)" id="lesson-srch">
+  <p class="vcnt" id="vcnt"></p>
+  <table class="vtbl">
+    <thead><tr id="lvhd"></tr></thead>
+    <tbody id="lvbd"></tbody>
+  </table>
+  <button class="sqbtn" id="sqbtn">🎯 Commencer le quiz sur cette leçon</button>
+</div>
+
+<!-- QUIZ HOME -->
+<div id="page-quiz-home" class="pg">
+  <p class="sl">Choisir un thème pour t'entraîner</p>
+  <div class="lgrid" id="qhgrid"></div>
+</div>
+
+<!-- QUIZ -->
+<div id="page-quiz" class="pg">
+  <button class="bbtn" onclick="showPage('quiz-home')">← Retour</button>
+  <div class="qprow">
+    <div class="pbbg"><div class="pbfill" id="qpb" style="width:0%"></div></div>
+    <span class="plbl" id="qplbl">1/8</span>
+  </div>
+  <div class="qcard">
+    <div class="qtbdg" id="qtbdg"></div>
+    <div class="qtxt" id="qtxt"></div>
+    <div class="ogrid" id="qopts"></div>
+    <div class="fbbox" id="qfb"></div>
+  </div>
+  <button class="nxtbtn" id="qnxt" onclick="nextQ()">Question suivante →</button>
+</div>
+
+<!-- SCORE -->
+<div id="page-score" class="pg">
+  <div class="sview-inner">
+    <div class="scirc">
+      <div class="scnum" id="scnum"></div>
+      <div class="scden" id="scden"></div>
+    </div>
+    <div class="sctit" id="sctit"></div>
+    <div class="scmsg" id="scmsg"></div>
+    <button class="rbtn" onclick="retryQ()">🔄 Réessayer</button>
+    <button class="hbtn2" onclick="showPage('home')">🏠 Accueil</button>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div id="page-progress" class="pg">
+  <p class="sl" style="margin-bottom:.9rem">Ton parcours</p>
+  <div class="prog-overall">
+    <div class="prog-overall-top">
+      <strong>Progression globale</strong>
+      <span id="overall-pct">0%</span>
+    </div>
+    <div class="pbbg"><div class="pbfill" id="overall-bar" style="width:0%"></div></div>
+    <div class="prog-meta" id="overall-meta">0 leçon sur 0 consultée</div>
+  </div>
+  <div class="sgrid">
+    <div class="scard"><div class="sval" id="stl">0</div><div class="slbl">Leçons vues</div></div>
+    <div class="scard"><div class="sval" id="stq">0</div><div class="slbl">Quiz faits</div></div>
+    <div class="scard"><div class="sval" id="sts">0%</div><div class="slbl">Meilleur score</div></div>
+  </div>
+  <p class="sl" style="margin-bottom:.8rem">Badges</p>
+  <div class="bgrid" id="bgrid"></div>
+  <div class="prog-lessons">
+    <p class="sl" style="margin-bottom:.7rem;margin-top:1.4rem">Scores par leçon</p>
+    <div id="prog-rows"></div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+/* ===== ALPHABET DATA ===== */
+const AWO=[
+  {l:'A',s:'[a] — ouvert comme "patte"',e:'am — avoir, al — aller'},
+  {l:'Ã',s:'[ã] — voyelle nasalisée',e:'ãnd — aller ensemble'},
+  {l:'B',s:'[b] — bilabiale sonore',e:'baay — père, bi — le/la (article)'},
+  {l:'C',s:'[tʃ] — affriquée "tch"',e:'ceeb — riz, ci — à/dans'},
+  {l:'D',s:'[d] — dentale sonore',e:'dem — partir, doom — enfant'},
+  {l:'E',s:'[e] — fermé "é"',e:'epp — éviter, ek — et/avec'},
+  {l:'Ë',s:'[ə] — neutre "eu" de "le"',e:'ëtt — compter, ëllëg — demain'},
+  {l:'F',s:'[f] — labiodentale',e:'fan — où, fii — ici'},
+  {l:'G',s:'[g] — vélaire sonore',e:'gis — voir, gi — le/la (article)'},
+  {l:'I',s:'[i] — fermé "i"',e:'it — aussi, indi — apporter'},
+  {l:'J',s:'[dʒ] — affriquée sonore',e:'jën — poisson, jàmm — paix'},
+  {l:'K',s:'[k] — vélaire sourde',e:'kanam — devant, kër — maison'},
+  {l:'L',s:'[l] — latérale',e:'liggéey — travail, lu — ce qui'},
+  {l:'M',s:'[m] — nasale bilabiale',e:'moom — lui/elle, mii — celui-ci'},
+  {l:'N',s:'[n] — nasale dentale',e:'nit — personne, nu — nous'},
+  {l:'Ñ',s:'[ɲ] — nasale palatale "gn"',e:'ñaar — deux, ñu — ils/elles'},
+  {l:'Ŋ',s:'[ŋ] — nasale vélaire "ng"',e:'ŋuur — royauté, ŋen — vous'},
+  {l:'O',s:'[o] — fermé "eau"',e:'or — or, ootokar — bus'},
+  {l:'Ó',s:'[ɔ] — ouvert "o" court',e:'óor — jeûner, tóor — mentir'},
+  {l:'P',s:'[p] — bilabiale sourde',e:'pal — frapper, pi — l\'eau'},
+  {l:'R',s:'[r] — roulée ou battue',e:'reer — se perdre, rew — pays'},
+  {l:'S',s:'[s] — sifflante sourde',e:'sama — mon/ma, sënd — allumer'},
+  {l:'T',s:'[t] — dentale sourde',e:'toog — s\'asseoir, tàmm — piquer'},
+  {l:'U',s:'[u] — fermé "ou"',e:'ubbi — ouvrir, ur — n\'est pas'},
+  {l:'W',s:'[w] — semi-consonne',e:'waaw — oui, wàcc — descendre'},
+  {l:'X',s:'[x] — fricative vélaire "kh"',e:'xam — savoir, xëlëm — capital'},
+  {l:'Y',s:'[j] — semi-consonne "y"',e:'yaay — mère, yëgël — expliquer'},
+];
+const AFR=[
+  {l:'A',s:'[a] ou [ɑ]',e:'ami, âme, avocat'},
+  {l:'B',s:'[b]',e:'budget, bonjour, bureau'},
+  {l:'C',s:'[s] devant e,i,y / [k] ailleurs',e:'citoyen, carte, cycle'},
+  {l:'D',s:'[d]',e:'démocratie, député, droit'},
+  {l:'E',s:'[ə/e/ɛ] selon contexte',e:'élection, être, les'},
+  {l:'F',s:'[f]',e:'fête, foi, fraternité'},
+  {l:'G',s:'[ʒ] devant e,i / [g] ailleurs',e:'gouvernement, gare, région'},
+  {l:'H',s:'[aʃ] — muet ou aspiré',e:'honnête, hôpital, homme'},
+  {l:'I',s:'[i]',e:'indépendance, île, initiative'},
+  {l:'J',s:'[ʒ] — toujours',e:'justice, jour, journal'},
+  {l:'K',s:'[k]',e:'kiosque, kilogramme'},
+  {l:'L',s:'[l]',e:'liberté, loi, lecture'},
+  {l:'M',s:'[m]',e:'ministre, monde, mairie'},
+  {l:'N',s:'[n]',e:'nation, nuit, nouvelle'},
+  {l:'O',s:'[o] ou [ɔ]',e:'opposition, or, octobre'},
+  {l:'P',s:'[p]',e:'parti, paix, parlement'},
+  {l:'Q',s:'[k] — toujours suivi de u',e:'question, quartier, qualité'},
+  {l:'R',s:'[ʁ] — grasseyé',e:'République, rue, région'},
+  {l:'S',s:'[s] ou [z] entre voyelles',e:'sénat, société, vision'},
+  {l:'T',s:'[t]',e:'territoire, traité, tribunal'},
+  {l:'U',s:'[y] — "u" français',e:'union, université, utile'},
+  {l:'V',s:'[v]',e:'vote, ville, valeur'},
+  {l:'W',s:'[w] ou [v] selon origine',e:'wilaya, wagon, wifi'},
+  {l:'X',s:'[ks/gz/s/z] selon mot',e:'exemple, examen, prix'},
+  {l:'Y',s:'[j] semi-consonne ou [i]',e:'yeux, yoga, yack'},
+  {l:'Z',s:'[z]',e:'zone, zèle, zéro'},
+];
+
+/* ===== NUMBERS DATA ===== */
+const NUMS = {
+  base: [
+    {n:0,wo:'Tus / Zero',fr:'Zéro'},
+    {n:1,wo:'Benn',fr:'Un'},
+    {n:2,wo:'Ñaar',fr:'Deux'},
+    {n:3,wo:'Ñett',fr:'Trois'},
+    {n:4,wo:'Ñeent',fr:'Quatre'},
+    {n:5,wo:'Juróom',fr:'Cinq'},
+    {n:6,wo:'Juróom benn',fr:'Six'},
+    {n:7,wo:'Juróom ñaar',fr:'Sept'},
+    {n:8,wo:'Juróom ñett',fr:'Huit'},
+    {n:9,wo:'Juróom ñeent',fr:'Neuf'},
+    {n:10,wo:'Fukk',fr:'Dix'},
+    {n:11,wo:'Fukk ak benn',fr:'Onze'},
+    {n:12,wo:'Fukk ak ñaar',fr:'Douze'},
+    {n:13,wo:'Fukk ak ñett',fr:'Treize'},
+    {n:14,wo:'Fukk ak ñeent',fr:'Quatorze'},
+    {n:15,wo:'Fukk ak juróom',fr:'Quinze'},
+    {n:16,wo:'Fukk ak juróom benn',fr:'Seize'},
+    {n:17,wo:'Fukk ak juróom ñaar',fr:'Dix-sept'},
+    {n:18,wo:'Fukk ak juróom ñett',fr:'Dix-huit'},
+    {n:19,wo:'Fukk ak juróom ñeent',fr:'Dix-neuf'},
+    {n:20,wo:'Ñaar fukk',fr:'Vingt'},
+    {n:21,wo:'Ñaar fukk ak benn',fr:'Vingt-et-un'},
+    {n:25,wo:'Ñaar fukk ak juróom',fr:'Vingt-cinq'},
+    {n:30,wo:'Ñett fukk',fr:'Trente'},
+    {n:40,wo:'Ñeent fukk',fr:'Quarante'},
+    {n:50,wo:'Juróom fukk',fr:'Cinquante'},
+    {n:60,wo:'Juróom benn fukk',fr:'Soixante'},
+    {n:70,wo:'Juróom ñaar fukk',fr:'Soixante-dix'},
+    {n:80,wo:'Juróom ñett fukk',fr:'Quatre-vingts'},
+    {n:90,wo:'Juróom ñeent fukk',fr:'Quatre-vingt-dix'},
+    {n:100,wo:'Téeméer',fr:'Cent'},
+    {n:200,wo:'Ñaar téeméer',fr:'Deux cents'},
+    {n:500,wo:'Juróom téeméer',fr:'Cinq cents'},
+  ],
+  grands: [
+    {n:1000,wo:'Junni',fr:'Mille'},
+    {n:2000,wo:'Ñaar junni',fr:'Deux mille'},
+    {n:5000,wo:'Juróom junni',fr:'Cinq mille'},
+    {n:10000,wo:'Fukk junni',fr:'Dix mille'},
+    {n:50000,wo:'Juróom fukk junni',fr:'Cinquante mille'},
+    {n:100000,wo:'Téeméer junni',fr:'Cent mille'},
+    {n:500000,wo:'Juróom téeméer junni',fr:'Cinq cent mille'},
+    {n:1000000,wo:'Miliyoŋ',fr:'Un million'},
+    {n:2000000,wo:'Ñaar miliyoŋ',fr:'Deux millions'},
+    {n:1000000000,wo:'Miliyaar',fr:'Un milliard'},
+  ],
+  ordre: [
+    {n:'1er/1ère',wo:'Bu njëkk / wëccëkoon',fr:'Premier / première'},
+    {n:'2ème',wo:'Bu ñaareelu',fr:'Deuxième'},
+    {n:'3ème',wo:'Bu ñetteelu',fr:'Troisième'},
+    {n:'4ème',wo:'Bu ñeenteelu',fr:'Quatrième'},
+    {n:'5ème',wo:'Bu juróomeelu',fr:'Cinquième'},
+    {n:'Dernier',wo:'Bu dëkënteel',fr:'Dernier'},
+    {n:'Suivant',wo:'Bu kanam',fr:'Suivant / prochain'},
+    {n:'Précédent',wo:'Bu kanam wëccëkoon',fr:'Précédent'},
+    {n:'Mi-chemin',wo:'Jëm ak kanam',fr:'À mi-chemin / demi'},
+    {n:'Double',wo:'Ñaareefoo',fr:'Double / deux fois'},
+  ],
+  math: [
+    {n:'+',wo:'Yokku',fr:'Additionner / plus'},
+    {n:'−',wo:'Dëkk / Sët',fr:'Soustraire / moins'},
+    {n:'×',wo:'Mënël / Bis',fr:'Multiplier / fois'},
+    {n:'÷',wo:'Séq',fr:'Diviser'},
+    {n:'=',wo:'Dafa mel ni',fr:'Égale / est égal à'},
+    {n:'%',wo:'Fukk ci téeméer',fr:'Pourcent'},
+    {n:'½',wo:'Ci génn / ceet',fr:'La moitié / demi'},
+    {n:'¼',wo:'Ñeent ci génn',fr:'Le quart'},
+    {n:'Pair',wo:'Ñaar-ñaar',fr:'Nombre pair'},
+    {n:'Impair',wo:'Benn ci tey',fr:'Nombre impair'},
+  ],
+};
+
+const COLLAGE_WORDS=[
+  {word:'bonjour',parts:['bon','jour'],hint:'Salutation du matin ou de la journée.'},
+  {word:'maison',parts:['mai','son'],hint:'Endroit où on habite.'},
+  {word:'école',parts:['é','cole'],hint:'Lieu où les élèves apprennent.'},
+  {word:'voiture',parts:['voi','ture'],hint:'Moyen de transport à quatre roues.'},
+  {word:'soleil',parts:['so','leil'],hint:'Il brille dans le ciel le jour.'},
+  {word:'lapin',parts:['la','pin'],hint:'Petit animal aux longues oreilles.'},
+  {word:'banane',parts:['ba','nane'],hint:'Fruit jaune et sucré.'},
+  {word:'salade',parts:['sa','lade'],hint:'Plat souvent préparé avec des légumes.'},
+];
+
+/* ===== LESSONS DATA ===== */
+const LS=[
+  /* ===== WOLOF ===== */
+  {id:'sal',cat:'wo',ic:'👋',tit:'Salmaayu',sub:'Les salutations',
+  cols:['Wolof','Français','Exemple / phrase'],
+  v:[
+    {a:'Asalaa maalekum',b:'Bonjour (formel, islamique)',c:'Asalaa maalekum — réponse : Maalekum salaam'},
+    {a:'Maalekum salaam',b:'Réponse au bonjour',c:'Maalekum salaam, mangi fi rekk'},
+    {a:'Na nga def?',b:'Comment vas-tu? (singulier)',c:'Na nga def, ndaw si?'},
+    {a:'Ana ngeen def?',b:'Comment allez-vous? (pluriel)',c:'Ana ngeen def, yow ak rew mi?'},
+    {a:'Mangi fi rekk',b:'Je vais bien (litt. je suis ici seulement)',c:'Mangi fi rekk, jërejëf'},
+    {a:'Jërejëf',b:'Merci',c:'Jërejëf bu baax — merci beaucoup'},
+    {a:'Jërejëf bu baax',b:'Merci beaucoup',c:'Jërejëf bu baax ndaw si!'},
+    {a:'Waaw',b:'Oui',c:'Waaw, mangi dem'},
+    {a:'Déet',b:'Non',c:'Déet, duma dem'},
+    {a:'Yendoo',b:'Au revoir',c:'Yendoo, jenday ak jàmm'},
+    {a:'Jenday ak jàmm',b:'Reste en paix',c:'Yendoo, jenday ak jàmm'},
+    {a:'Mangi dem',b:'Je pars / je m\'en vais',c:'Mangi dem Dakar'},
+    {a:'Ñëw ba ci kanam',b:'À bientôt / à plus tard',c:'Ñëw ba ci kanam!'},
+    {a:'Baal ma',b:'Excuse-moi / pardon',c:'Baal ma, xam uma'},
+    {a:'Baaxal ma',b:'Excusez-moi (formel)',c:'Baaxal ma, fan la gare bi?'},
+    {a:'Mu dem ak jàmm',b:'Bon voyage (pour quelqu\'un qui part)',c:'Mu dem ak jàmm!'},
+    {a:'Ñëw ak jàmm',b:'Bon retour (pour quelqu\'un qui revient)',c:'Ñëw ak jàmm, ndaw si!'},
+    {a:'Fànaan ak jàmm',b:'Bonne nuit',c:'Fànaan ak jàmm, ba suba'},
+    {a:'Ba suba',b:'À demain',c:'Yendoo, ba suba!'},
+    {a:'Ana sa tur?',b:'Comment t\'appelles-tu?',c:'Ana sa tur? — Sama tur mooy Mamadou'},
+    {a:'Sama tur mooy...',b:'Je m\'appelle...',c:'Sama tur mooy Aminata'},
+    {a:'Jàmm nga am?',b:'Tu as la paix? (salutation générale)',c:'Jàmm nga am? — Jàmm rekk'},
+    {a:'Jàmm rekk',b:'Seulement la paix (réponse positive)',c:'Jàmm rekk, maangi fi'},
+  ]},
+  {id:'fam',cat:'wo',ic:'👨‍👩‍👧',tit:'Mbokk',sub:'La famille',
+  cols:['Wolof','Français','Exemple'],
+  v:[
+    {a:'Yaay',b:'Mère',c:'Yaay bi dafa baax — ma mère est bonne'},
+    {a:'Baay',b:'Père',c:'Baay bi moo dem loolu'},
+    {a:'Doom',b:'Enfant / fils / fille',c:'Doom bi dafa xam-xam'},
+    {a:'Doom bu góor',b:'Fils / garçon',c:'Doom bu góor bi dafa daw'},
+    {a:'Doom bu jigéen',b:'Fille',c:'Doom bu jigéen bi dafa rafet'},
+    {a:'Mame',b:'Grand-mère',c:'Mame bi dafa neexe'},
+    {a:'Baay-baay',b:'Grand-père',c:'Baay-baay bi dafa am xam-xam'},
+    {a:'Ndey',b:'Mère (terme affectueux)',c:'Sama ndey dafa baax lool'},
+    {a:'Bàjjan',b:'Tante paternelle',c:'Bàjjan bi di ma jënd'},
+    {a:'Nijaay',b:'Oncle maternel',c:'Nijaay bi dem Touba'},
+    {a:'Dëkk-jëkkër',b:'Cousin / cousine germain(e)',c:'Dëkk-jëkkër bi dafa am xam-xam'},
+    {a:'Rakk',b:'Cadet(te)',c:'Sama rakk dafa nëbb'},
+    {a:'Njëkk',b:'Aîné(e)',c:'Moo njëkk ci mbokk bi'},
+    {a:'Xarit',b:'Ami(e)',c:'Xarit bi dafa sellal'},
+    {a:'Jëkër',b:'Mari',c:'Jëkër bi dafa liggéey'},
+    {a:'Jabar',b:'Femme / épouse',c:'Jabar bi dafa neex'},
+    {a:'Mag',b:'Adulte / aîné(e) / ancien',c:'Mag mi dafa am xam-xam'},
+    {a:'Xale',b:'Enfant / jeune',c:'Xale bi dafa ndaw'},
+    {a:'Góor',b:'Homme',c:'Góor bi dafa dëgër'},
+    {a:'Jigéen',b:'Femme',c:'Jigéen bi dafa rafet'},
+    {a:'Mbokk',b:'Parent / proche',c:'Dafa mbokk sama mbokk'},
+    {a:'Kër',b:'Maison / foyer / famille',c:'Kër gi dafa mag'},
+  ]},
+  {id:'corps',cat:'wo',ic:'🧍',tit:'Yaram',sub:'Le corps humain',
+  cols:['Wolof','Français','Exemple'],
+  v:[
+    {a:'Bopp',b:'Tête',c:'Sama bopp dafa tàng — j\'ai mal à la tête'},
+    {a:'Bët',b:'Œil / yeux',c:'Bët bi dafa rafet'},
+    {a:'Tànk',b:'Jambe / pied',c:'Sama tànk dafa daw'},
+    {a:'Loxo',b:'Main / bras',c:'Loxo bi dafa sell'},
+    {a:'Biir',b:'Ventre',c:'Sama biir dafa tàng'},
+    {a:'Kanam',b:'Visage / face',c:'Kanam bi dafa rafet'},
+    {a:'Gémmiñ',b:'Bouche',c:'Gémmiñ bi dafa baax'},
+    {a:'Noppi',b:'Oreille',c:'Noppi bi dafa xam'},
+    {a:'Nguñu',b:'Dos',c:'Sama nguñu dafa tàng'},
+    {a:'Xol',b:'Cœur',c:'Sama xol dafa neex'},
+    {a:'Tànkël',b:'Doigt de pied',c:'Tànkël bi dafa yàq'},
+    {a:'Loxokël',b:'Doigt de main',c:'Loxokël bi dafa sell'},
+    {a:'Xén',b:'Nez',c:'Xén bi dafa sell'},
+    {a:'Këñ',b:'Cou',c:'Sama këñ dafa sell'},
+    {a:'Piisaan',b:'Genou',c:'Sama piisaan dafa tàng'},
+    {a:'Jëkkër',b:'Épaule',c:'Jëkkër bi dafa dëgër'},
+    {a:'Ween',b:'Sein / poitrine',c:'Ween bi dafa sell'},
+    {a:'Bopp bu tuuti',b:'Cerveau / esprit',c:'Bopp bu tuuti bi dafa am solo'},
+    {a:'Yëgël',b:'Expliquer (avec la tête)',c:'Yëgël ma, bëgg naa xam'},
+  ]},
+  {id:'mar',cat:'wo',ic:'🛒',tit:'Marché',sub:'Au marché',
+  cols:['Wolof','Français','Exemple'],
+  v:[
+    {a:'Jënd',b:'Acheter',c:'Maa ngi jënd jën bi'},
+    {a:'Jaay',b:'Vendre',c:'Dafa jaay ceeb'},
+    {a:'Nata la?',b:'Combien ça coûte?',c:'Nata la xaalis bi?'},
+    {a:'Dëgël ma',b:'Fais-moi un prix / réduis',c:'Dëgël ma ndax dama soxor'},
+    {a:'Soxor',b:'Pauvre / sans argent',c:'Dama soxor tey'},
+    {a:'Ceeb',b:'Riz',c:'Ceeb u jën moo gën — le thiéboudiènn est le meilleur'},
+    {a:'Jën',b:'Poisson',c:'Jën bi dafa baax'},
+    {a:'Yàpp',b:'Viande',c:'Yàpp bi dafa sedd'},
+    {a:'Soow',b:'Légume',c:'Soow yi dañu sedd'},
+    {a:'Xaalis',b:'Argent',c:'Amuma xaalis bu bari'},
+    {a:'Thiof',b:'Thiof (poisson noble sénégalais)',c:'Thiof bi dafa saf lool'},
+    {a:'Mangue',b:'Mangue',c:'Mangue bi dafa nëkke'},
+    {a:'Nëkk',b:'Être mûr / être prêt',c:'Mangue bi dafa nëkk'},
+    {a:'Saf',b:'Goûteux / savoureux',c:'Ceeb bi dafa saf lool'},
+    {a:'Sedd',b:'Froid / frais',c:'Soow yi dafa sedd'},
+    {a:'Tàng',b:'Chaud',c:'Supe bi dafa tàng'},
+    {a:'Bëgg',b:'Vouloir / désirer',c:'Bëgg naa jën bi'},
+    {a:'Dem ak jënd',b:'Aller faire des courses',c:'Mangi dem jënd ci marché bi'},
+    {a:'Thiéboudiènn',b:'Riz au poisson (plat national)',c:'Thiéboudiènn mooy dëkk bi'},
+    {a:'Yassa',b:'Yassa (plat sénégalais)',c:'Yassa u jën dafa saf'},
+    {a:'Mafé',b:'Mafé (ragoût à l\'arachide)',c:'Mafé bi dafa neex lool'},
+    {a:'Café Touba',b:'Café Touba (boisson locale)',c:'Café Touba bi dafa saf'},
+  ]},
+  {id:'tra',cat:'wo',ic:'🚌',tit:'Transport',sub:'Se déplacer',
+  cols:['Wolof','Français','Exemple'],
+  v:[
+    {a:'Ootokar',b:'Car rapide / bus',c:'Ootokar bi dafa xaw — le car rapide est vite'},
+    {a:'Mbëjëk',b:'Pirogue',c:'Mbëjëk bi dem Gorée'},
+    {a:'Avion',b:'Avion',c:'Avion bi dem Pari'},
+    {a:'Taxi',b:'Taxi',c:'Gis naa taxi wii'},
+    {a:'Kaar u dëkk',b:'Car de ville / taxi urbain',c:'Kaar u dëkk bi dafa wàcc'},
+    {a:'Dem',b:'Partir / aller',c:'Maa ngi dem Dakar'},
+    {a:'Dajem',b:'Retourner',c:'Mangi dajem ci kër gi'},
+    {a:'Seqq',b:'Route / chemin',c:'Seqq bi dafa xaw'},
+    {a:'Wàcc',b:'Descendre / s\'arrêter',c:'Wàcc fi rekk — arrêtez ici'},
+    {a:'Yóbbu',b:'Transporter / amener',c:'Yóbbu ma ci gare bi'},
+    {a:'Kanam',b:'Devant / avancer',c:'Dem ci kanam!'},
+    {a:'Dëkk bi',b:'La ville',c:'Dakar mooy dëkk bi mag'},
+    {a:'Gare',b:'Gare routière',c:'Gare bi ci Dakar dafa mag'},
+    {a:'TER',b:'Train Express Régional',c:'TER bi dem Diamniadio'},
+    {a:'Pont',b:'Pont / passerelle',c:'Pont bi ci Dakar dafa rafet'},
+    {a:'Xaw',b:'Être rapide / vite',c:'Ootokar bi dafa xaw lool'},
+    {a:'Sore',b:'Loin',c:'Kaolack dafa sore ci Dakar'},
+    {a:'Giis',b:'Proche',c:'Gare bi dafa giis fi'},
+  ]},
+  {id:'nat',cat:'wo',ic:'🌿',tit:'Caadu',sub:'La nature',
+  cols:['Wolof','Français','Exemple'],
+  v:[
+    {a:'Ndox',b:'Eau',c:'Ndox bi dafa sell — l\'eau est propre'},
+    {a:'Tàng bi',b:'Soleil / chaleur',c:'Tàng bi dafa dëgër tey'},
+    {a:'Xeeyu',b:'Pluie',c:'Xeeyu bi dafa daw — la pluie tombe'},
+    {a:'Ngeeñ',b:'Vent',c:'Ngeeñ bi dafa xaw'},
+    {a:'Géej',b:'Mer / océan',c:'Géej bi dafa mag — l\'océan est grand'},
+    {a:'Téere',b:'Terre / sol',c:'Téere bi dafa sell'},
+    {a:'Garab',b:'Arbre',c:'Garab bi dafa mag'},
+    {a:'Weex',b:'Blanc / clair',c:'Àll bi dafa weex — la savane est claire'},
+    {a:'Rëdd',b:'Nuit',c:'Rëdd bi dafa ñuul'},
+    {a:'Suba',b:'Matin',c:'Suba si dafa neex'},
+    {a:'Ngoon',b:'Après-midi / soirée',c:'Ngoon bi dafa tàng'},
+    {a:'Bëccëg',b:'Jour / journée',c:'Bëccëg bi dafa rafet'},
+    {a:'Fan',b:'Jour (durée)',c:'Ñaar fan ak jàmm'},
+    {a:'Ñoor',b:'Pierre / rocher',c:'Ñoor bi dafa dëgër'},
+    {a:'Caabi',b:'Clé / solution',c:'Xam-xam mooy caabi — le savoir est la clé'},
+    {a:'Àll',b:'Savane / forêt',c:'Àll bi dafa rafet'},
+    {a:'Ñaw',b:'Mouche / insecte',c:'Ñaw yi dañu jëf jëf'},
+    {a:'Mbirum',b:'Lion',c:'Mbirum bi mooy doom u Senegaal'},
+  ]},
+  {id:'sant',cat:'wo',ic:'🏥',tit:'Wér-wérlu',sub:'La santé',
+  cols:['Wolof','Français','Exemple'],
+  v:[
+    {a:'Wér',b:'Être en bonne santé / guérir',c:'Dafa wér — il est guéri'},
+    {a:'Dof',b:'Malade (mentalement) / fou',c:'Dof doo ko def — ne sois pas fou'},
+    {a:'Tàng',b:'Avoir de la fièvre / être chaud',c:'Sama bopp dafa tàng — j\'ai de la fièvre'},
+    {a:'Doktoor',b:'Médecin / docteur',c:'Dem naa ci doktoor bi'},
+    {a:'Daara',b:'Hôpital / dispensaire',c:'Dem naa ci daara bi wér'},
+    {a:'Seede',b:'Médicament',c:'Seede si dafa baax'},
+    {a:'Yaram',b:'Corps / santé physique',c:'Sama yaram dafa baax'},
+    {a:'Àgg',b:'Âge / vieillesse',c:'Àgg si dafa am solo'},
+    {a:'Nëw',b:'Venir / arriver',c:'Nëw naa ci daara bi'},
+    {a:'Ñoonn',b:'Douleur / souffrir',c:'Sama tànk dafa ñoonn'},
+    {a:'Mënël',b:'Pouvoir / être capable',c:'Mënël na dem — il peut y aller'},
+    {a:'Xëy',b:'Vomir',c:'Dama xëy — je vomis'},
+    {a:'Nëmm',b:'Grossesse',c:'Dafa nëmm — elle est enceinte'},
+    {a:'Wér-wérlu',b:'Santé (état général)',c:'Wér-wérlu bi dafa am solo'},
+  ]},
+
+  /* ===== FRANÇAIS ===== */
+  {id:'coul',cat:'fr',ic:'🎨',tit:'Couleurs',sub:'Les couleurs',
+  cols:['Français','Wolof','Exemple'],
+  v:[
+    {a:'Rouge',b:'Wudd',c:'Le drapeau rouge est beau'},
+    {a:'Bleu',b:'Bu xonq',c:'Le ciel est bleu'},
+    {a:'Vert',b:'Bu wert',c:'La nature est verte'},
+    {a:'Blanc',b:'Bu weex',c:'La page est blanche'},
+    {a:'Jaune',b:'Bu matal',c:'La mangue est jaune'},
+    {a:'Noir',b:'Bu ñuul',c:'La nuit est noire'},
+    {a:'Orange',b:'Bu gëlëm',c:'Le coucher de soleil est orange'},
+    {a:'Violet',b:'Bu gàll',c:'La fleur violette est belle'},
+    {a:'Rose',b:'Bu woñ-woñ',c:'La robe rose est belle'},
+    {a:'Marron / brun',b:'Bu dëkk',c:'La terre est marron'},
+    {a:'Gris',b:'Bu gris',c:'Le ciel est gris ce matin'},
+    {a:'Or / doré',b:'Bu or',c:'La bague est en or'},
+    {a:'Argenté',b:'Bu argent',c:'La montre argentée'},
+    {a:'Transparent',b:'Bu jëkk',c:'L\'eau est transparente'},
+    {a:'Coloré / multicolore',b:'Bu xëtu-xëtu',c:'Le tissu est très coloré'},
+  ]},
+  {id:'sal-fr',cat:'fr',ic:'🤝',tit:'Salutations FR',sub:'Bonjour en français',
+  cols:['Français','Wolof','Exemple'],
+  v:[
+    {a:'Bonjour',b:'Asalaa maalekum / Mangui fi',c:'Bonjour, comment allez-vous?'},
+    {a:'Bonsoir',b:'Salmaayu ci guddi',c:'Bonsoir tout le monde'},
+    {a:'Bonne nuit',b:'Fànaan ak jàmm',c:'Bonne nuit, à demain!'},
+    {a:'Au revoir',b:'Yendoo',c:'Au revoir, à bientôt!'},
+    {a:"S'il vous plaît",b:'Dëgël ma / Baal ma',c:"S'il vous plaît, où est la gare?"},
+    {a:'Excusez-moi',b:'Baaxal ma',c:'Excusez-moi, je suis perdu'},
+    {a:'Merci',b:'Jërejëf',c:'Merci beaucoup pour votre aide'},
+    {a:'De rien',b:'Amul dara',c:'Merci! — De rien, avec plaisir!'},
+    {a:'Comment vous appelez-vous?',b:'Ana sa tur?',c:'Pardon, comment vous appelez-vous?'},
+    {a:'Je m\'appelle...',b:'Sama tur mooy...',c:'Je m\'appelle Fatou'},
+    {a:'Enchanté(e)',b:'Jërejëf ngeen am',c:'Enchanté de vous rencontrer!'},
+    {a:'Bienvenue',b:'Dalal jamm',c:'Bienvenue au Sénégal!'},
+    {a:'Félicitations',b:'Baraka Allah',c:'Félicitations pour votre réussite!'},
+    {a:'Bonne chance',b:'Baal ma wax',c:'Bonne chance pour ton examen!'},
+    {a:'Santé! (trinquer)',b:'Ak jàmm',c:'Santé! À votre santé!'},
+  ]},
+  {id:'temps-fr',cat:'fr',ic:'📅',tit:'Le Temps',sub:'Jours, mois, saisons',
+  cols:['Français','Wolof','Exemple'],
+  v:[
+    {a:'Lundi',b:'Altine',c:'Le lundi on travaille'},
+    {a:'Mardi',b:'Talaata',c:'Réunion le mardi'},
+    {a:'Mercredi',b:'Àllarba',c:'Mi-semaine mercredi'},
+    {a:'Jeudi',b:'Àlxames',c:'Le jeudi saint'},
+    {a:'Vendredi',b:'Àjjuma',c:'Prière du vendredi'},
+    {a:'Samedi',b:'Gaawu',c:'Marché le samedi'},
+    {a:'Dimanche',b:'Dibéer',c:'Repos le dimanche'},
+    {a:'Janvier',b:'Samwiyee',c:'Janvier est un mois froid'},
+    {a:'Février',b:'Feewriyee',c:'Février est court'},
+    {a:'Mars',b:'Mars',c:'Mars est le printemps'},
+    {a:'Avril',b:'Awril',c:'Avril et ses pluies'},
+    {a:'Mai',b:'Mee',c:'Fête du travail en mai'},
+    {a:'Juin',b:'Suwe',c:'Début de l\'hivernage'},
+    {a:'Juillet',b:'Sulet',c:'L\'hivernage commence'},
+    {a:'Août',b:'Ut',c:'Pluies abondantes en août'},
+    {a:'Septembre',b:'Septàmbar',c:'Rentrée scolaire'},
+    {a:'Octobre',b:'Oktoobar',c:'Fin des pluies'},
+    {a:'Novembre',b:'Nowàmbar',c:'Saison sèche'},
+    {a:'Décembre',b:'Desàmbar',c:'Fêtes de fin d\'année'},
+    {a:'Aujourd\'hui',b:'Tey',c:'Tey dafa rafet — aujourd\'hui est beau'},
+    {a:'Hier',b:'Démb',c:'Démb dafa tàng — hier il faisait chaud'},
+    {a:'Demain',b:'Ëllëg',c:'Ëllëg naa dem — je partirai demain'},
+    {a:'Semaine',b:'Ayubés',c:'Ayubés bu jiitu — la semaine prochaine'},
+    {a:'Mois',b:'Wèr',c:'Wèr wu jiitu — le mois prochain'},
+    {a:'Année',b:'At',c:'At bu jiitu — l\'année prochaine'},
+  ]},
+  {id:'quot',cat:'quotidien',ic:'☀️',tit:'Vie quotidienne',sub:'Au quotidien',
+  cols:['Français','Wolof','Exemple'],
+  v:[
+    {a:'Manger',b:'Lekk',c:'Lekk na ceeb — j\'ai mangé du riz'},
+    {a:'Boire',b:'Nan',c:'Nan naa ndox — j\'ai bu de l\'eau'},
+    {a:'Dormir',b:'Nekk',c:'Dafa nekk — il dort'},
+    {a:'Travailler',b:'Liggéey',c:'Mangi liggéey ci Dakar'},
+    {a:'Étudier',b:'Jàng',c:'Jàng la sax! — apprends donc!'},
+    {a:'Parler',b:'Wax',c:'Wax ak ma — parle avec moi'},
+    {a:'Écouter',b:'Dégg',c:'Dégg nga? — tu comprends?'},
+    {a:'Comprendre',b:'Xam',c:'Xam naa — je comprends'},
+    {a:'Savoir',b:'Xam',c:'Xam naa ko — je le sais'},
+    {a:'Prier',b:'Julli',c:'Mangi dem julli — je vais prier'},
+    {a:'Marcher',b:'Dëgël / Dem',c:'Dëm ak tànk — marcher à pied'},
+    {a:'Courir',b:'Daw',c:'Daw naa — j\'ai couru'},
+    {a:'Jouer',b:'Feebar',c:'Xale yi dañu feebar'},
+    {a:'Voir',b:'Gis',c:'Gis nga ko? — tu l\'as vu?'},
+    {a:'Donner',b:'Def',c:'Def ma ko — donne-le moi'},
+    {a:'Prendre',b:'Jël',c:'Jël na ko — il l\'a pris'},
+    {a:'Chercher',b:'Woote',c:'Dafa woote ko — il le cherche'},
+    {a:'Trouver',b:'Gis',c:'Gis naa ko — je l\'ai trouvé'},
+    {a:'Ouvrir',b:'Ubbi',c:'Ubbi la buntu bi — ouvre la porte'},
+    {a:'Fermer',b:'Tàmb',c:'Tàmb la buntu bi — ferme la porte'},
+    {a:'Maison',b:'Kër',c:'Kër gi dafa mag — la maison est grande'},
+    {a:'École',b:'École / Daara',c:'Dem na ci école bi — il est allé à l\'école'},
+    {a:'Mosquée',b:'Jaamono',c:'Dem naa ci jaamono bi'},
+    {a:'Marché',b:'Marché bi',c:'Dem naa ci marché bi jënd'},
+  ]},
+
+  /* ===== POLITIQUE ===== */
+  {id:'pol-base',cat:'pol',ic:'🏛️',tit:'Politique — Base',sub:'Vocabulaire politique fondamental',
+  cols:['Terme FR','Définition','Équivalent / Exemple'],
+  v:[
+    {a:'Démocratie',b:'Régime où le peuple gouverne via représentants élus',c:'Senegaal mooy demokaraasi — Le Sénégal est une démocratie'},
+    {a:'République',b:'État sans monarque héréditaire, à élections périodiques',c:'République du Sénégal depuis le 4 avril 1960'},
+    {a:'Constitution',b:'Loi fondamentale suprême qui organise tous les pouvoirs',c:'Mbindaaktu — Constitution révisée plusieurs fois'},
+    {a:'Souveraineté',b:'Pouvoir suprême indépendant d\'un État sur son territoire',c:'Senegaal am na suwerënetee — Le Sénégal est souverain'},
+    {a:'Séparation des pouvoirs',b:'Division entre exécutif, législatif et judiciaire',c:'Principe de Montesquieu, fondateur de la démocratie'},
+    {a:'État de droit',b:'Tous — y compris le gouvernement — sont soumis à la loi',c:'Pilier essentiel de toute démocratie'},
+    {a:'Citoyenneté',b:'Appartenance à une communauté politique avec droits et devoirs',c:'Citoyen sénégalais = jouir du droit de vote'},
+    {a:'Légitimité',b:'Justification du pouvoir — légale, électorale ou charismatique',c:'La légitimité démocratique vient des urnes'},
+    {a:'Légalité',b:'Conformité aux lois en vigueur',c:'Un acte illégal peut être légitime — ex. résistance'},
+    {a:'Nation',b:'Communauté humaine partageant histoire, culture, territoire',c:'Mbedda Senegaal — la nation sénégalaise'},
+    {a:'État',b:'Institution politique souveraine sur un territoire défini',c:'L\'État sénégalais a 63 ans d\'existence'},
+    {a:'Territoire',b:'Espace géographique sur lequel s\'exerce l\'autorité étatique',c:'Le Sénégal couvre 196 722 km²'},
+    {a:'Droit',b:'Ensemble des règles juridiques régissant une société',c:'Droit constitutionnel, civil, pénal, international...'},
+    {a:'Justice',b:'Système garantissant le droit, l\'équité et la sanction',c:'Justice indépendante = pilier démocratique'},
+    {a:'Loi',b:'Règle juridique votée par le parlement et d\'application générale',c:'Ndigël — toute loi est publiée au Journal officiel'},
+    {a:'Décret',b:'Texte réglementaire signé par le Président ou le Premier ministre',c:'Décret de nomination, décret d\'application'},
+    {a:'Ordonnance',b:'Texte ayant force de loi pris par l\'exécutif en urgence',c:'Soumis à ratification par l\'Assemblée'},
+    {a:'Arrêté',b:'Décision administrative d\'un ministre ou préfet',c:'Arrêté ministériel, arrêté municipal'},
+    {a:'Règlement',b:'Texte normatif de portée générale pris par l\'exécutif',c:'Règlement intérieur, règlement de police'},
+    {a:'Jurisprudence',b:'Ensemble des décisions de justice faisant référence',c:'La jurisprudence du Conseil constitutionnel'},
+  ]},
+  {id:'pol-inst',cat:'pol',ic:'⚖️',tit:'Institutions SN',sub:'Les institutions du Sénégal',
+  cols:['Institution','Rôle et composition','Détail'],
+  v:[
+    {a:'Présidence de la République',b:'Chef de l\'État — élu au suffrage universel direct à 2 tours',c:'Mandat de 5 ans, renouvelable 1 fois — résidence au Palais de Dakar'},
+    {a:'Primature',b:'Bureau du Premier ministre — coordonne l\'action gouvernementale',c:'Nommé par le Président, responsable devant lui'},
+    {a:'Conseil des ministres',b:'Réunion du Président et des ministres — décide des politiques',c:'Se réunit chaque mercredi'},
+    {a:'Assemblée nationale',b:'165 députés — vote les lois, le budget, contrôle le gouvernement',c:'Mandat de 5 ans — Bâtiment sur l\'île de Gorée'},
+    {a:'Conseil constitutionnel',b:'Contrôle constitutionnalité des lois, valide élections',c:'7 membres nommés pour 6 ans non renouvelables'},
+    {a:'Cour suprême',b:'Plus haute juridiction judiciaire et de cassation',c:'Unifiée en 2014 avec le Conseil d\'État'},
+    {a:'Conseil d\'État',b:'Chambre administrative de la Cour suprême',c:'Contrôle les actes de l\'administration publique'},
+    {a:'Cour des comptes',b:'Contrôle les finances publiques et la gestion de l\'État',c:'Publie des rapports annuels'},
+    {a:'Conseil économique, social et environnemental',b:'Organe consultatif représentant la société civile',c:'Avis non contraignants sur les projets de loi'},
+    {a:'Haut Conseil des Collectivités territoriales',b:'Représente les élus locaux — favorise la décentralisation',c:'Consulté sur les politiques territoriales'},
+    {a:'Médiateur de la République',b:'Règle les différends entre citoyens et administration',c:'Équivalent du Défenseur des droits en France'},
+    {a:'CENA',b:'Commission Électorale Nationale Autonome — supervise les élections',c:'Veille à l\'impartialité du processus électoral'},
+    {a:'OFNAC',b:'Office National de Lutte contre la Fraude et la Corruption',c:'Reçoit les déclarations de patrimoine des élus'},
+    {a:'Communes (552)',b:'Collectivités locales de base avec un conseil municipal élu',c:'Le maire est élu par le conseil municipal'},
+    {a:'Arrondissements',b:'Subdivisions des communes urbaines',c:'Dakar est divisé en 4 communes d\'arrondissement'},
+    {a:'Départements (45)',b:'Divisions administratives intermédiaires avec un préfet',c:'Le préfet représente l\'État dans le département'},
+    {a:'14 Régions',b:'Divisions territoriales supérieures avec un gouverneur',c:'Dakar, Thiès, Saint-Louis, Ziguinchor, Kaolack...'},
+    {a:'Trésor public',b:'Gère les recettes et dépenses de l\'État',c:'Dépend du ministère des Finances'},
+    {a:'Armée nationale',b:'Défense du territoire et participation aux OMP de l\'ONU',c:'Sous l\'autorité du Président, chef des armées'},
+    {a:'Police nationale',b:'Maintien de l\'ordre public et sécurité intérieure',c:'Dépend du ministère de l\'Intérieur'},
+  ]},
+  {id:'pol-proce',cat:'pol',ic:'🗳️',tit:'Processus politique',sub:'Élections, lois, pouvoirs',
+  cols:['Terme','Définition','Exemple sénégalais'],
+  v:[
+    {a:'Élection présidentielle',b:'Vote au suffrage universel direct — 2 tours si aucun candidat n\'obtient 50%+1',c:'Élections tous les 5 ans — dernière en mars 2024'},
+    {a:'Élection législative',b:'Vote pour les 165 députés de l\'Assemblée nationale',c:'Scrutin mixte : proportionnel + majoritaire'},
+    {a:'Élection municipale',b:'Vote pour les conseillers municipaux et le maire',c:'Décentralisation depuis les années 1990'},
+    {a:'Suffrage universel',b:'Droit de vote accordé à tous les citoyens de 18 ans et plus',c:'Direct et secret au Sénégal'},
+    {a:'Suffrage indirect',b:'Élection d\'un élu par un collège de représentants élus',c:'Élection des sénateurs au Sénégal (ancien Sénat)'},
+    {a:'Majorité absolue',b:'Plus de 50% des voix exprimées',c:'Nécessaire pour gagner au 1er tour'},
+    {a:'Majorité relative',b:'Le plus grand nombre de voix, même sans 50%',c:'Valable au 2ème tour présidentiel'},
+    {a:'Bulletins nuls',b:'Bulletins non comptabilisés car mal remplis ou volontairement annulés',c:'Constituent une forme d\'abstention protestataire'},
+    {a:'Taux de participation',b:'Pourcentage d\'électeurs ayant voté sur le nombre d\'inscrits',c:'Variable selon les scrutins au Sénégal'},
+    {a:'Scrutin de liste',b:'On vote pour une liste de candidats, pas un seul individu',c:'Élections législatives à la proportionnelle'},
+    {a:'Parrainage citoyen',b:'Condition imposée aux candidats de recueillir un nb de signatures',c:'Introduit en 2018 au Sénégal — controversé'},
+    {a:'Motion de censure',b:'Vote de l\'Assemblée pour renverser le gouvernement',c:'Possible mais rare au Sénégal'},
+    {a:'Question de confiance',b:'Le gouvernement demande à l\'Assemblée de lui renouveler sa confiance',c:'Liée à un texte de loi'},
+    {a:'Dissolution',b:'Le Président met fin au mandat de l\'Assemblée et convoque de nouvelles élections',c:'Pouvoir du Président sénégalais'},
+    {a:'Cohabitation',b:'Président et Premier ministre de partis opposés',c:'Rare au Sénégal, possible en théorie'},
+    {a:'Referendum',b:'Consultation directe du peuple sur une question politique ou constitutionnelle',c:'Senegal: 2001, 2016 — révisions constitutionnelles'},
+    {a:'Initiative parlementaire',b:'Un député propose un projet de loi',c:'Propositions de loi (vs projets de loi du gouvernement)'},
+    {a:'Navette parlementaire',b:'Un texte passe entre l\'Assemblée et le Sénat jusqu\'à accord',c:'Sénégal : Sénat supprimé en 2012'},
+    {a:'Promulgation',b:'Le Président rend une loi applicable en la signant',c:'Dans les 6 jours suivant le vote au Sénégal'},
+    {a:'Contrôle de constitutionnalité',b:'Le Conseil constitutionnel vérifie qu\'une loi est conforme à la Constitution',c:'Peut être saisi par le Président ou les députés'},
+  ]},
+  {id:'pol-partis',cat:'pol',ic:'🎗️',tit:'Partis & Acteurs',sub:'Acteurs politiques et vie des partis',
+  cols:['Terme','Définition','Exemple'],
+  v:[
+    {a:'Parti politique',b:'Organisation structurée avec un programme, une idéologie, visant le pouvoir',c:'Plusieurs centaines de partis enregistrés au Sénégal'},
+    {a:'Coalition',b:'Alliance de partis pour se présenter ensemble aux élections',c:'Benno Bokk Yaakaar — coalition au pouvoir 2012-2024'},
+    {a:'Opposition',b:'Partis et acteurs qui s\'opposent au gouvernement en place',c:'Droit constitutionnel de l\'opposition au Sénégal'},
+    {a:'Majorité présidentielle',b:'Partis soutenant le Président au pouvoir',c:'Pastef et alliés depuis 2024'},
+    {a:'Chef de l\'opposition',b:'Leader du principal parti d\'opposition',c:'Reconnu officiellement depuis la loi de 2013'},
+    {a:'Société civile',b:'Ensemble des organisations non gouvernementales et associations',c:'ONG, syndicats, associations de femmes, jeunes...'},
+    {a:'Syndicat',b:'Organisation défendant les intérêts des travailleurs',c:'CNTS, CSA, UNSAS — principaux syndicats sénégalais'},
+    {a:'ONG',b:'Organisation Non Gouvernementale à but non lucratif',c:'OXFAM, Plan International, Caritas...'},
+    {a:'Lobby / groupe de pression',b:'Organisation qui tente d\'influencer les décisions politiques',c:'Secteur privé, associations religieuses...'},
+    {a:'Confrérie religieuse',b:'Organisation soufie influente dans la vie politique',c:'Mouridiya, Tijaniya, Khadiriya, Layène'},
+    {a:'Khalife général',b:'Chef spirituel suprême d\'une confrérie',c:'Khalife général des Mourides à Touba'},
+    {a:'Ndigël politique',b:'Consigne de vote donnée par un guide religieux',c:'Pratique répandue mais de plus en plus contestée'},
+    {a:'Diaspora politique',b:'Sénégalais de l\'étranger actifs en politique',c:'Droits politiques reconnus — vote à l\'étranger'},
+    {a:'Jeunesse politique',b:'Organisations de jeunes affiliés à des partis',c:'Jouent un rôle clé dans les campagnes'},
+    {a:'Militantisme',b:'Engagement actif dans un parti ou une cause politique',c:'Militants de base — chevilles ouvrières des partis'},
+    {a:'Propagande',b:'Diffusion organisée d\'informations pour influencer l\'opinion',c:'Omniprésente lors des campagnes électorales'},
+    {a:'Démagogie',b:'Discours populiste flattant les foules sans réalisme',c:'Critiquée dans tous les systèmes politiques'},
+    {a:'Populisme',b:'Discours opposant "le peuple" aux "élites corrompues"',c:'Phénomène mondial, présent en Afrique aussi'},
+    {a:'Alternance politique',b:'Changement de parti au pouvoir suite à des élections',c:'Sénégal : 2000 (Wade), 2012 (Sall), 2024 (Faye)'},
+    {a:'Transition politique',b:'Période de passage d\'un régime à un autre',c:'Transitions démocratiques en Afrique de l\'Ouest'},
+  ]},
+  {id:'pol-ri',cat:'pol',ic:'🌐',tit:'Relations internationales',sub:'Diplomatie et relations extérieures',
+  cols:['Terme','Définition','Exemple'],
+  v:[
+    {a:'Diplomatie',b:'Gestion des relations entre États par la négociation pacifique',c:'Le Sénégal pratique une diplomatie active'},
+    {a:'Ambassade',b:'Représentation officielle permanente d\'un État dans un autre',c:'Ambassade du Sénégal à Paris, Washington...'},
+    {a:'Ambassadeur',b:'Représentant de plus haut rang d\'un État à l\'étranger',c:'Nommé par le Président de la République'},
+    {a:'Consul / Consulat',b:'Représentation chargée des affaires consulaires (visas, état civil)',c:'Consulat général du Sénégal à Marseille'},
+    {a:'Traité international',b:'Accord juridiquement contraignant entre deux ou plusieurs États',c:'Traités de coopération, de non-agression, de paix'},
+    {a:'Convention internationale',b:'Accord multilatéral sur un sujet spécifique',c:'Convention de Vienne sur les relations diplomatiques'},
+    {a:'ONU',b:'Organisation des Nations Unies — 193 membres fondée en 1945',c:'Le Sénégal est membre depuis 1960, siège à New York'},
+    {a:'Conseil de sécurité de l\'ONU',b:'Organe principal chargé de la paix et sécurité internationales',c:'5 membres permanents avec droit de veto'},
+    {a:'Union africaine (UA)',b:'Organisation continentale de 55 États membres fondée en 2002',c:'Siège à Addis-Abeba — Éthiopie'},
+    {a:'CEDEAO',b:'Communauté Économique des États de l\'Afrique de l\'Ouest — 15 membres',c:'Le Sénégal est l\'un des membres fondateurs (1975)'},
+    {a:'UEMOA',b:'Union Économique et Monétaire Ouest-Africaine — partage le FCFA',c:'8 pays — Sénégal, Côte d\'Ivoire, Mali, Burkina...'},
+    {a:'Francophonie (OIF)',b:'Organisation Internationale de la Francophonie — 54 États',c:'Le Sénégal y joue un rôle majeur'},
+    {a:'NEPAD',b:'Nouveau Partenariat pour le Développement de l\'Afrique',c:'Plan de développement continental'},
+    {a:'Aide publique au développement (APD)',b:'Aide financière des pays riches aux pays en développement',c:'France, USA, Japon sont donateurs majeurs du Sénégal'},
+    {a:'Coopération bilatérale',b:'Partenariat entre deux pays dans un domaine précis',c:'Coopération France-Sénégal en éducation'},
+    {a:'Coopération multilatérale',b:'Partenariat impliquant plusieurs pays ou organisations',c:'Projets financés par la Banque mondiale'},
+    {a:'Droit international',b:'Ensemble des règles régissant les relations entre États',c:'Droit international humanitaire, droit des traités'},
+    {a:'Immunité diplomatique',b:'Protection juridique accordée aux diplomates',c:'Convention de Vienne de 1961'},
+    {a:'Ingérence humanitaire',b:'Intervention dans un État au nom des droits humains',c:'Débat éthique et juridique permanent'},
+    {a:'Non-alignement',b:'Politique d\'indépendance entre les grands blocs',c:'Sénégal historiquement non-aligné — mouvement de Bandung'},
+  ]},
+  {id:'pol-eco',cat:'pol',ic:'💰',tit:'Politique économique',sub:'Économie et finances publiques',
+  cols:['Terme','Définition','Exemple sénégalais'],
+  v:[
+    {a:'Budget national',b:'Plan annuel des recettes et dépenses de l\'État',c:'Voté par l\'Assemblée nationale en décembre'},
+    {a:'Loi de finances',b:'Texte de loi fixant le budget de l\'État pour une année',c:'Préparée par le ministère des Finances'},
+    {a:'Déficit budgétaire',b:'Dépenses supérieures aux recettes de l\'État',c:'Le Sénégal a maintenu un déficit contrôlé'},
+    {a:'Dette publique',b:'Total des emprunts de l\'État non encore remboursés',c:'Gérée par la Direction de la Dette publique'},
+    {a:'Fiscalité',b:'Ensemble des impôts, taxes et contributions perçus par l\'État',c:'TVA, impôt sur le revenu, droits de douane'},
+    {a:'TVA',b:'Taxe sur la Valeur Ajoutée — taxe sur la consommation',c:'18% au Sénégal — principale source de recettes'},
+    {a:'Investissement public',b:'Dépenses de l\'État dans les infrastructures et services',c:'Routes, écoles, hôpitaux, TER...'},
+    {a:'PPP',b:'Partenariat Public-Privé — financement mixte d\'infrastructures',c:'Autoroute à péage Dakar-Thiès'},
+    {a:'PSE',b:'Plan Sénégal Émergent — feuille de route économique du Sénégal',c:'Vision 2035 — lancé sous Macky Sall en 2014'},
+    {a:'Pétrole et gaz',b:'Ressources naturelles découvertes au Sénégal',c:'Gisements GTA et Sangomar — production depuis 2024'},
+    {a:'PETROSEN',b:'Société nationale des pétroles du Sénégal',c:'Partenaire de BP, Woodside, Total...'},
+    {a:'Banque centrale',b:'Institution émettant la monnaie et régulant le crédit',c:'BCEAO — siège à Dakar — zone UEMOA'},
+    {a:'FCFA',b:'Franc CFA — monnaie partagée de l\'Afrique de l\'Ouest francophone',c:'1 euro = 655,957 FCFA (taux fixe depuis 1999)'},
+    {a:'Inflation',b:'Hausse généralisée des prix sur une période',c:'Affecte le pouvoir d\'achat des ménages'},
+    {a:'Croissance économique',b:'Augmentation du PIB d\'une économie',c:'Le Sénégal visait 7%+ par an avec le PSE'},
+    {a:'PIB',b:'Produit Intérieur Brut — valeur totale produite dans le pays',c:'PIB du Sénégal ≈ 30 milliards USD (2023)'},
+    {a:'Secteur informel',b:'Activités économiques non déclarées et non imposées',c:'Représente plus de 50% de l\'économie sénégalaise'},
+    {a:'Transferts de la diaspora',b:'Envois d\'argent des Sénégalais de l\'étranger',c:'≈ 2,7 milliards USD/an — supérieur à l\'aide publique'},
+    {a:'SAPCO',b:'Société d\'Aménagement et de Promotion des Côtes',c:'Développement du tourisme balnéaire'},
+    {a:'Agroalimentaire',b:'Secteur transformant les produits agricoles',c:'Secteur prioritaire du PSE — huile d\'arachide, poisson'},
+  ]},
+  {id:'pol-drh',cat:'pol',ic:'🕊️',tit:'Droits & Libertés',sub:'Droits humains et libertés fondamentales',
+  cols:['Droit / Liberté','Définition','Cadre légal'],
+  v:[
+    {a:'Droits humains',b:'Droits fondamentaux et universels de tout être humain',c:'DUDH de 1948 — ratifiée par le Sénégal'},
+    {a:'Dignité humaine',b:'Valeur intrinsèque de chaque être humain',c:'Art. 1 de la DUDH : "naissent libres et égaux"'},
+    {a:'Liberté d\'expression',b:'Droit de s\'exprimer sans censure préalable',c:'Garantie par la Constitution sénégalaise (Art. 10)'},
+    {a:'Liberté de presse',b:'Droit des médias d\'informer librement',c:'Code de la presse du Sénégal — médias pluriels'},
+    {a:'Liberté de réunion',b:'Droit de se rassembler pacifiquement',c:'Déclaration préalable requise au Sénégal'},
+    {a:'Liberté de conscience',b:'Droit de croire ou ne pas croire librement',c:'État laïc mais profondément religieux'},
+    {a:'Droit de vote',b:'Droit fondamental de participer aux élections',c:'À partir de 18 ans, citoyen sénégalais'},
+    {a:'Droit à l\'éducation',b:'Accès universel à l\'instruction',c:'Enseignement primaire gratuit et obligatoire au Sénégal'},
+    {a:'Droit à la santé',b:'Accès aux soins médicaux',c:'Couverture Maladie Universelle (CMU) au Sénégal'},
+    {a:'Droit au logement',b:'Droit à un logement décent',c:'Programme de logements sociaux du gouvernement'},
+    {a:'Droits des femmes',b:'Égalité de droits entre hommes et femmes',c:'Parité imposée sur les listes électorales au Sénégal'},
+    {a:'Droits des enfants',b:'Protection spéciale des mineurs',c:'Sénégal a ratifié la Convention des droits de l\'enfant'},
+    {a:'Droit d\'asile',b:'Protection accordée aux personnes fuyant des persécutions',c:'Sénégal est pays d\'accueil de réfugiés'},
+    {a:'Habeas corpus',b:'Protection contre l\'emprisonnement arbitraire',c:'Droit fondamental dans l\'État de droit'},
+    {a:'Présomption d\'innocence',b:'Tout accusé est présumé innocent jusqu\'à preuve du contraire',c:'Principe cardinal du droit pénal'},
+    {a:'Droit à un procès équitable',b:'Jugement par un tribunal impartial',c:'Garanti par la Constitution et les conventions'},
+    {a:'Non-discrimination',b:'Interdiction de traiter différemment sans raison objective',c:'Art. 7 de la DUDH'},
+    {a:'Discrimination positive',b:'Mesures favorisant des groupes défavorisés',c:'Parité, quotas pour les femmes au Sénégal'},
+    {a:'Ombudsman / Médiateur',b:'Instance de recours indépendante pour les citoyens',c:'Médiateur de la République au Sénégal'},
+    {a:'RADDHO',b:'Rencontre Africaine pour la Défense des Droits de l\'Homme',c:'ONG sénégalaise de défense des droits humains'},
+  ]},
+  {id:'pol-wo',cat:'pol',ic:'🌍',tit:'Politig Wolof',sub:'Vocabulaire politique en Wolof',
+  cols:['Wolof','Français','Phrase exemple'],
+  v:[
+    {a:'Nguur',b:'Gouvernement / pouvoir / État',c:'Nguur bi am na jëf — le gouvernement agit'},
+    {a:'Ndigël',b:'Loi / décret / ordre / consigne',c:'Ndigël bi dafa am solo — la loi est importante'},
+    {a:'Vote',b:'Vote / suffrage',c:'Vote bi am solo ci demokaraasi — le vote compte'},
+    {a:'Demokaraasi',b:'Démocratie',c:'Demokaraasi bi tax nit ñi am droit — la démocratie donne des droits'},
+    {a:'Mbindaaktu',b:'Constitution / loi fondamentale',c:'Mbindaaktu bi dafa dëgër — la constitution est solide'},
+    {a:'Nit ñi',b:'Le peuple',c:'Nit ñi moo am nguur ci demokaraasi — le peuple a le pouvoir'},
+    {a:'Liberté',b:'Liberté',c:'Liberté bi dafa am solo — la liberté est importante'},
+    {a:'Droit',b:'Droit / justice',c:'Droit bi war na am ci kenn — tout le monde a des droits'},
+    {a:'Taxawal',b:'S\'opposer / résister',c:'Dañu taxawal nguur bi — ils s\'opposent au gouvernement'},
+    {a:'Mbedda',b:'Nation / pays',c:'Sama mbedda Senegaal la — mon pays est le Sénégal'},
+    {a:'Ëllëg',b:'Avenir / demain',c:'Ëllëg bi dafa am solo — l\'avenir est important'},
+    {a:'Mbaalit',b:'Honnêteté / intégrité',c:'Mbaalit bi am solo ci politig — l\'honnêteté compte en politique'},
+    {a:'Sàkku',b:'Corrompre / détourner des fonds',c:'Sàkku dafa bëgg la — la corruption est mauvaise'},
+    {a:'Jàng',b:'Apprendre / s\'instruire',c:'Jàng la sax! — apprends donc!'},
+    {a:'Ànd ak',b:'Collaborer / travailler ensemble',c:'Dañu ànd ak nguur bi — travaillons avec le gouvernement'},
+    {a:'Liggéey',b:'Travailler',c:'Liggéey moo tax ñëw ci kanam — le travail fait avancer'},
+    {a:'Ñëw ci kanam',b:'Avancer / progresser',c:'Dañu ñëw ci kanam — nous progressons'},
+    {a:'Xam-xam',b:'Connaissance / savoir',c:'Xam-xam moo tax dem ci kanam — le savoir fait avancer'},
+    {a:'Jàmm',b:'Paix',c:'Jàmm rekk — seulement la paix'},
+    {a:'Senegaal',b:'Sénégal',c:'Senegaal mooy sama mbedda — le Sénégal est mon pays'},
+    {a:'Teranga',b:'Hospitalité / accueil (valeur nationale)',c:'Teranga mooy doom u Senegaal — l\'hospitalité est l\'enfant du Sénégal'},
+    {a:'Suwerënetee',b:'Souveraineté',c:'Senegaal am na suwerënetee — le Sénégal est souverain'},
+    {a:'Ñëwël',b:'Développement / progrès',c:'Ñëwël bi dafa am solo — le développement est important'},
+    {a:'Àll-àll',b:'Débat / discussion publique',c:'Àll-àll bi dafa baax — le débat est bon'},
+    {a:'Dëpp',b:'Mentir / fausse promesse',c:'Dëpp doo ko def ci politig — ne mens pas en politique'},
+    {a:'Njariñ',b:'Avantage / intérêt public',c:'Njariñ u nit ñi moo gën — l\'intérêt du peuple prime'},
+    {a:'Kanam',b:'Avancer / devant / progrès',c:'Dem ci kanam — allons de l\'avant'},
+    {a:'Rew',b:'Pays / nation (synonyme de mbedda)',c:'Rew mi dafa neex — le pays est beau'},
+    {a:'Xëlëm',b:'Capital / richesse nationale',c:'Pétrole mooy xëlëm u rew mi'},
+    {a:'Yaakaar',b:'Espoir',c:'Yaakaar am na — il y a de l\'espoir'},
+  ]},
+];
+
+/* ===== STATE ===== */
+const DEF_ST={lv:0,qd:0,bs:0,wl:0,fl:0,pl:0,ql:0,av:false,nv:false,dl:[],sc:{}};
+function normST(raw){
+  const s=(raw&&typeof raw==='object')?raw:{};
+  return {
+    ...DEF_ST,
+    ...s,
+    lv:Number.isFinite(s.lv)?s.lv:0,
+    qd:Number.isFinite(s.qd)?s.qd:0,
+    bs:Number.isFinite(s.bs)?s.bs:0,
+    wl:Number.isFinite(s.wl)?s.wl:0,
+    fl:Number.isFinite(s.fl)?s.fl:0,
+    pl:Number.isFinite(s.pl)?s.pl:0,
+    ql:Number.isFinite(s.ql)?s.ql:0,
+    av:!!s.av,
+    nv:!!s.nv,
+    dl:Array.isArray(s.dl)?s.dl:[],
+    sc:(s.sc&&typeof s.sc==='object'&&!Array.isArray(s.sc))?s.sc:{}
+  };
+}
+let ST={...DEF_ST};
+try{
+  const x=localStorage.getItem('app_ens_v2');
+  if(x)ST=normST(JSON.parse(x));
+}catch(e){
+  ST={...DEF_ST};
+}
+function sv(){try{localStorage.setItem('app_ens_v2',JSON.stringify(ST));}catch(e){}}
+
+const BADGES=[
+  {ic:'🌟',nm:'Premier pas',ds:'1ère leçon',fn:s=>s.lv>=1},
+  {ic:'🏅',nm:'Quiz débuté',ds:'1er quiz',fn:s=>s.qd>=1},
+  {ic:'💎',nm:'Parfait!',ds:'Score 100%',fn:s=>s.bs>=100},
+  {ic:'🦁',nm:'Griot',ds:'3 leçons Wolof',fn:s=>s.wl>=3},
+  {ic:'🥖',nm:'Francophone',ds:'2 leçons Français',fn:s=>s.fl>=2},
+  {ic:'🏛️',nm:'Politicien',ds:'3 leçons Politique',fn:s=>s.pl>=3},
+  {ic:'🔤',nm:'Alphabète',ds:'Alphabet vu',fn:s=>s.av},
+  {ic:'🔢',nm:'Mathématicien',ds:'Nombres consultés',fn:s=>s.nv},
+  {ic:'🎓',nm:'Élève modèle',ds:'8 leçons vues',fn:s=>s.lv>=8},
+  {ic:'🏆',nm:'Champion',ds:'5 quiz faits',fn:s=>s.qd>=5},
+  {ic:'🌍',nm:'Teranga',ds:'12 leçons vues',fn:s=>s.lv>=12},
+  {ic:'⭐',nm:'Expert',ds:'10 quiz faits',fn:s=>s.qd>=10},
+  {ic:'🦅',nm:'Indépendance',ds:'Toutes les leçons',fn:s=>s.lv>=LS.length},
+  {ic:'💡',nm:'Encyclopédiste',ds:'Toutes catégories',fn:s=>s.wl>=1&&s.fl>=1&&s.pl>=1&&s.ql>=1},
+  {ic:'🥇',nm:'Or pur',ds:'5 scores parfaits',fn:s=>Object.values(s.sc||{}).filter(v=>v>=100).length>=5},
+];
+
+let cLid=null,cLdata=null,QS=[],QI=0,QSCR=0,QA=false;
+let CMSET=[],CMI=0,CMSCORE=0,CMSEL=[],CMBANK=[],CMDONE=false;
+
+function showPage(p){
+  document.querySelectorAll('.pg').forEach(el=>{el.classList.remove('on');});
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  const t=document.getElementById('page-'+p);
+  if(t)t.classList.add('on');
+  const map={'home':0,'alphabet':1,'nombres':2,'collage':3,'quiz-home':4,'progress':5};
+  if(map[p]!==undefined)document.querySelectorAll('.nb')[map[p]].classList.add('active');
+  if(p==='home'){renderL('all');document.getElementById('home-srch').value='';}
+  if(p==='alphabet'){showAlpha('wo',null);}
+  if(p==='nombres'){showNums('all',null);}
+  if(p==='collage')startCollage();
+  if(p==='quiz-home')renderQH();
+  if(p==='progress')renderProg();
+}
+
+function filterL(cat,btn){
+  document.querySelectorAll('#page-home .ft').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderL(cat);
+  document.getElementById('home-srch').value='';
+}
+
+function searchLessons(q){
+  const all=document.querySelectorAll('#lgrid .lcard');
+  const lc=q.toLowerCase();
+  all.forEach(card=>{
+    const txt=card.textContent.toLowerCase();
+    card.style.display=(!q||txt.includes(lc))?'':'none';
+  });
+}
+
+function renderL(cat){
+  const fl=cat==='all'?LS:LS.filter(l=>l.cat===cat);
+  document.getElementById('lesson-count').textContent=fl.length+' thème'+(fl.length>1?'s':'');
+  document.getElementById('lgrid').innerHTML=fl.map(l=>`
+    <div class="lcard ${ST.dl.includes(l.id)?'done':''}" onclick="openL('${l.id}')">
+      <span class="lic">${l.ic}</span>
+      <span class="cnt-badge">${l.v.length}</span>
+      <div class="ltit">${l.tit}</div>
+      <div class="lsub">${l.sub}</div>
+      ${ST.dl.includes(l.id)?'<span class="dbadge">✓ Vu</span>':''}
+      ${ST.sc[l.id]!==undefined?`<span class="qbadge">${ST.sc[l.id]}%</span>`:''}
+    </div>
+  `).join('');
+}
+
+function filterVocab(q){
+  const rows=document.querySelectorAll('#lvbd tr');
+  const lc=q.toLowerCase();
+  rows.forEach(row=>{
+    row.style.display=(!q||row.textContent.toLowerCase().includes(lc))?'':'none';
+  });
+  const vis=[...rows].filter(r=>r.style.display!=='none').length;
+  document.getElementById('vcnt').textContent=q?`${vis} résultat(s) sur ${cLdata.v.length} entrées`:`${cLdata.v.length} entrées`;
+}
+
+function openL(id){
+  const l=LS.find(x=>x.id===id);
+  cLid=id; cLdata=l;
+  document.getElementById('lvtit').textContent=l.ic+' '+l.tit;
+  document.getElementById('lvsub').textContent=l.sub;
+  document.getElementById('lvhd').innerHTML=l.cols.map(c=>`<th>${c}</th>`).join('');
+  document.getElementById('lvbd').innerHTML=l.v.map(v=>`
+    <tr>
+      <td><span class="ww">${v.a}</span></td>
+      <td>${v.b}</td>
+      <td><div class="ex">${v.c}</div></td>
+    </tr>
+  `).join('');
+  document.getElementById('vcnt').textContent=`${l.v.length} entrées`;
+  document.getElementById('lesson-srch').value='';
+  document.getElementById('sqbtn').onclick=()=>startQ(id);
+  if(!ST.dl.includes(id)){
+    ST.dl.push(id);ST.lv++;
+    if(l.cat==='wo')ST.wl++;
+    else if(l.cat==='fr')ST.fl++;
+    else if(l.cat==='pol')ST.pl++;
+    else if(l.cat==='quotidien')ST.ql++;
+    sv();
+  }
+  showPage('lesson');
+}
+
+function showAlpha(lang,btn){
+  const tabs=document.querySelectorAll('#alpha-tabs .ft');
+  tabs.forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  else if(tabs[0])tabs[0].classList.add('active');
+  const data=lang==='wo'?AWO:AFR;
+  document.getElementById('atitle').textContent=lang==='wo'?'Alphabet Wolof officiel (ALF) — 27 graphèmes':'Alphabet Français (26 lettres + accents)';
+  document.getElementById('agrid').innerHTML=data.map(a=>`
+    <div class="acard">
+      <div class="altr">${a.l}</div>
+      <div class="alsd">${a.s}</div>
+      <div class="alex">${a.e}</div>
+    </div>
+  `).join('');
+  document.getElementById('alphanote').textContent=lang==='wo'
+    ?"L'ALF (Alphabet Wolof officiel) a été standardisé par décret gouvernemental en 1975. Il compte 27 graphèmes dont 7 voyelles (A Ã E Ë I O Ó U) et 20 consonnes. Les lettres C, J correspondent à des affriquées. Ñ est la nasale palatale. Ŋ est la nasale vélaire. X est la fricative vélaire. Tout se prononce — pas de lettre muette."
+    :"L'alphabet français compte 26 lettres de base auxquelles s'ajoutent des accents (é è ê ë, à â, ô, û î ï ü, ç) et des ligatures (œ, æ). Une même lettre peut avoir plusieurs prononciations (C, G, S...). Les lettres H, E finales sont souvent muettes. La liaison entre mots est caractéristique du français oral.";
+  if(!ST.av){ST.av=true;sv();}
+}
+
+function showNums(cat,btn){
+  const tabs=document.querySelectorAll('#num-tabs .ft');
+  tabs.forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  else if(tabs[0])tabs[0].classList.add('active');
+  const cats=cat==='all'?['base','grands','ordre','math']:[cat];
+  const labels={base:'Nombres de base (0–500)',grands:'Grands nombres (1 000 – 1 milliard)',ordre:'Nombres ordinaux',math:'Opérations mathématiques'};
+  let html='';
+  cats.forEach(c=>{
+    html+=`<div class="num-section"><h3>${labels[c]}</h3><div class="numgrid">`;
+    NUMS[c].forEach(n=>{
+      html+=`<div class="numcard">
+        <div class="num-val">${typeof n.n==='number'?n.n.toLocaleString('fr'):n.n}</div>
+        <div class="num-info"><div class="wo">${n.wo}</div><div class="fr">${n.fr}</div></div>
+      </div>`;
+    });
+    html+='</div></div>';
+  });
+  document.getElementById('numcontent').innerHTML=html;
+  if(!ST.nv){ST.nv=true;sv();}
+}
+
+function shuffleArr(arr){
+  return [...arr].sort(()=>Math.random()-.5);
+}
+
+function startCollage(){
+  if(!CMSET.length||CMI>=CMSET.length){
+    CMSET=shuffleArr(COLLAGE_WORDS);
+    CMI=0;
+    CMSCORE=0;
+  }
+  CMDONE=false;
+  CMSEL=[];
+  CMBANK=shuffleArr(CMSET[CMI].parts);
+  renderCollage();
+}
+
+function renderCollage(){
+  const item=CMSET[CMI];
+  if(!item)return;
+  document.getElementById('cmstep').textContent=(CMI+1)+'/'+CMSET.length;
+  document.getElementById('cmhint').textContent='Indice : '+item.hint;
+  document.getElementById('cmscore').textContent='Score : '+CMSCORE+' / '+CMSET.length;
+  document.getElementById('cmnext').style.display='none';
+  const build=document.getElementById('cmbuild');
+  if(CMSEL.length){
+    build.innerHTML=CMSEL.map((p,idx)=>`<button class="cm-piece" onclick="removeCollagePiece(${idx})">${p}</button>`).join('');
+  }else{
+    build.innerHTML='<span class="cm-empty">Les morceaux choisis apparaîtront ici.</span>';
+  }
+  const fb=document.getElementById('cmfb');
+  fb.className='cm-fb';
+  fb.textContent='';
+  document.getElementById('cmpieces').innerHTML=CMBANK.map((p,idx)=>`
+    <button class="cm-piece" id="cmp-${idx}" onclick="pickCollagePiece(${idx})">${p}</button>
+  `).join('');
+  CMBANK.forEach((p,idx)=>{
+    const used=CMSEL.includes(p);
+    const btn=document.getElementById('cmp-'+idx);
+    if(btn&&used){
+      btn.disabled=true;
+      btn.classList.add('used');
+    }
+  });
+}
+
+function pickCollagePiece(idx){
+  if(CMDONE)return;
+  const part=CMBANK[idx];
+  if(CMSEL.includes(part))return;
+  CMSEL.push(part);
+  renderCollage();
+}
+
+function removeCollagePiece(idx){
+  if(CMDONE)return;
+  CMSEL.splice(idx,1);
+  renderCollage();
+}
+
+function resetCollage(){
+  if(CMDONE)return;
+  CMSEL=[];
+  renderCollage();
+}
+
+function checkCollage(){
+  if(CMDONE)return;
+  const item=CMSET[CMI];
+  const built=CMSEL.join('');
+  const fb=document.getElementById('cmfb');
+  CMDONE=true;
+  if(built===item.word){
+    CMSCORE++;
+    fb.className='cm-fb show ok';
+    fb.textContent='Bravo ! Le mot formé est bien : '+item.word;
+  }else{
+    fb.className='cm-fb show no';
+    fb.textContent='Ce n’est pas encore ça. Le bon mot était : '+item.word;
+  }
+  document.getElementById('cmscore').textContent='Score : '+CMSCORE+' / '+CMSET.length;
+  document.querySelectorAll('#cmpieces .cm-piece, #cmbuild .cm-piece').forEach(b=>b.disabled=true);
+  document.getElementById('cmnext').style.display='inline-block';
+}
+
+function nextCollage(){
+  CMI++;
+  if(CMI>=CMSET.length){
+    const fb=document.getElementById('cmfb');
+    fb.className='cm-fb show ok';
+    fb.textContent='Activité terminée ! Score final : '+CMSCORE+' / '+CMSET.length+'. Une nouvelle série recommence.';
+    CMSET=[];
+    CMI=0;
+    CMDONE=true;
+    document.getElementById('cmnext').style.display='none';
+    return;
+  }
+  CMDONE=false;
+  CMSEL=[];
+  CMBANK=shuffleArr(CMSET[CMI].parts);
+  renderCollage();
+}
+
+function renderQH(){
+  document.getElementById('qhgrid').innerHTML=LS.map(l=>{
+    const b=ST.sc[l.id];
+    return `<div class="lcard" onclick="startQ('${l.id}')">
+      <span class="lic">${l.ic}</span>
+      <span class="cnt-badge">${l.v.length}</span>
+      <div class="ltit">${l.tit}</div>
+      <div class="lsub">${l.sub}</div>
+      ${b!==undefined?`<span class="qbadge">${b}%</span>`:''}
+    </div>`;
+  }).join('');
+}
+
+function startQ(lid){
+  cLid=lid;
+  const l=LS.find(x=>x.id===lid);
+  QS=genQS(l);QI=0;QSCR=0;
+  showPage('quiz');renderQ();
+}
+
+function genQS(l){
+  const pool=[...l.v].sort(()=>Math.random()-.5);
+  const chosen=pool.slice(0,Math.min(8,pool.length));
+  return chosen.map((item,i)=>{
+    const flip=i%2===0;
+    const q=flip?`Que signifie : "${item.a}" ?`:`Comment dit-on "${item.b}" en ${l.cat==='wo'?'Wolof':l.cat==='fr'?'français':'?'} ?`;
+    const ans=flip?item.b:item.a;
+    const wrong=l.v.filter(v=>v!==item).map(v=>flip?v.b:v.a).filter(x=>x!==ans).sort(()=>Math.random()-.5).slice(0,3);
+    const opts=[...wrong,ans].sort(()=>Math.random()-.5);
+    return{q,ans,opts,type:flip?l.cols[0]+' → '+l.cols[1]:l.cols[1]+' → '+l.cols[0]};
+  });
+}
+
+function renderQ(){
+  if(!QS.length)return;
+  const q=QS[QI];const tot=QS.length;
+  document.getElementById('qpb').style.width=Math.round((QI/tot)*100)+'%';
+  document.getElementById('qplbl').textContent=(QI+1)+'/'+tot;
+  document.getElementById('qtbdg').textContent=q.type;
+  document.getElementById('qtxt').textContent=q.q;
+  document.getElementById('qfb').className='fbbox';
+  document.getElementById('qfb').textContent='';
+  document.getElementById('qnxt').classList.remove('on');
+  QA=false;
+  document.getElementById('qopts').innerHTML=q.opts.map(o=>`
+    <button class="obtn" onclick="chkA(this,${JSON.stringify(o)},${JSON.stringify(q.ans)})">${o}</button>
+  `).join('');
+}
+
+function chkA(btn,answer,correct){
+  if(QA)return;QA=true;
+  document.querySelectorAll('.obtn').forEach(b=>b.disabled=true);
+  if(answer===correct){
+    btn.classList.add('correct');QSCR++;
+    const fb=document.getElementById('qfb');
+    fb.className='fbbox correct';fb.textContent='✓ Exact! Très bien!';
+  }else{
+    btn.classList.add('wrong');
+    document.querySelectorAll('.obtn').forEach(b=>{if(b.textContent.trim()===correct)b.classList.add('correct');});
+    const fb=document.getElementById('qfb');
+    fb.className='fbbox wrong';fb.textContent='✗ Pas tout à fait. La bonne réponse est : '+correct;
+  }
+  document.getElementById('qnxt').classList.add('on');
+}
+
+function nextQ(){QI++;if(QI>=QS.length)endQ();else renderQ();}
+
+function endQ(){
+  const tot=QS.length;const pct=Math.round((QSCR/tot)*100);
+  ST.qd++;
+  if(pct>(ST.sc[cLid]||0))ST.sc[cLid]=pct;
+  if(pct>ST.bs)ST.bs=pct;
+  sv();
+  document.getElementById('scnum').textContent=QSCR;
+  document.getElementById('scden').textContent='/ '+tot;
+  const m=pct===100?['Parfait! 🎉','Tu maîtrises parfaitement ce thème!']:
+           pct>=80?['Excellent! 🌟','Très bon résultat, continue!']:
+           pct>=60?['Bien joué! 👍','Continue à pratiquer, tu progresses!']:
+           ['Courage! 💪','Relis la leçon et réessaie, tu vas y arriver!'];
+  document.getElementById('sctit').textContent=m[0];
+  document.getElementById('scmsg').textContent=m[1];
+  showPage('score');
+}
+
+function retryQ(){startQ(cLid);}
+
+function renderProg(){
+  ST=normST(ST);
+  const totalLessons=LS.length;
+  const seenLessons=ST.dl.length;
+  const overallPct=totalLessons?Math.round((seenLessons/totalLessons)*100):0;
+  document.getElementById('stl').textContent=ST.lv;
+  document.getElementById('stq').textContent=ST.qd;
+  document.getElementById('sts').textContent=ST.bs+'%';
+  document.getElementById('overall-pct').textContent=overallPct+'%';
+  document.getElementById('overall-bar').style.width=overallPct+'%';
+  document.getElementById('overall-meta').textContent=
+    seenLessons+' leçon'+(seenLessons>1?'s':'')+' sur '+totalLessons+' consultée'+(seenLessons>1?'s':'')+
+    ' · '+Object.keys(ST.sc).length+' quiz avec score enregistré';
+  document.getElementById('bgrid').innerHTML=BADGES.map(b=>{
+    const e=b.fn(ST);
+    return `<div class="bi ${e?'earned':''}">
+      <span class="bem ${e?'':'lo'}">${e?b.ic:'🔒'}</span>
+      <div class="bn">${b.nm}</div>
+      <div class="bd">${b.ds}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('prog-rows').innerHTML=LS.map(l=>{
+    const sc=ST.sc[l.id];
+    const seen=ST.dl.includes(l.id);
+    return `<div class="prog-row">
+      <span class="prog-ic">${l.ic}</span>
+      <span class="prog-name">${l.tit} <span style="font-size:11px;color:var(--tx3)">${l.sub}</span></span>
+      ${sc!==undefined?`<span class="prog-score">${sc}%</span>`:seen?'<span class="prog-none">Vu — pas encore de quiz</span>':'<span class="prog-none">Non vu</span>'}
+    </div>`;
+  }).join('');
+}
+
+/* INIT */
+showPage('home');
+</script>
+</body>
+</html>
